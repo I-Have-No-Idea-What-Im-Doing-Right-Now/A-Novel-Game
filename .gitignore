@@ -1,9 +1,23 @@
-# Godot 4+ specific ignores
+# Godot ignores
 .godot/
+.nomedia
 /android/
+.import/
+export.cfg
+export_credentials.cfg
+*.tmp
+~*.dll
+
+# Imported translations (automatically generated from CSV files)
+*.translation
 
 # Macos stuff
 .DS_Store 
 .localized
 ._*
 .Trashes
+
+# Export outputs
+*.exe
+# Uncomment if your project does not version PCK files as runtime dependencies.
+# *.pck
