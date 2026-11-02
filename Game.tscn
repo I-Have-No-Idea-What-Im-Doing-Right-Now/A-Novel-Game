@@ -1,36 +1,23 @@
 [gd_scene format=3 uid="uid://o5ss2jnrlwyy"]
 
 [ext_resource type="Script" uid="uid://eh7yio2qwugl" path="res://MaxFPS.gd" id="1_wbfu4"]
-[ext_resource type="Script" uid="uid://b2n13ff6xtf1w" path="res://RigidbodyJump.gd" id="2_xkndl"]
+[ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://LevelControler.gd" id="2_u44n3"]
+[ext_resource type="Script" uid="uid://b1o3mogk7u6mi" path="res://BookshelfTile.gd" id="2_xkndl"]
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6ubv3"]
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wbfu4"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_38or4"]
 
 [node name="SceneRootNode2D" type="Node2D" unique_id=1834893320]
 script = ExtResource("1_wbfu4")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=448465448]
 anchor_mode = 0
+editor_draw_limits = true
 
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=487965450]
-position = Vector2(567, 227)
-physics_material_override = SubResource("PhysicsMaterial_6ubv3")
+[node name="Level" type="Node2D" parent="." unique_id=2106947890]
+script = ExtResource("2_u44n3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level" unique_id=889749285]
+position = Vector2(50, 50)
+scale = Vector2(100, 100)
+texture = SubResource("PlaceholderTexture2D_38or4")
 script = ExtResource("2_xkndl")
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D" unique_id=1226022139]
-polygon = PackedVector2Array(-49.999992, -100, 50.000008, -100, 50.000008, 100, -49.999992, 100)
-
-[node name="ExampleObject" type="Polygon2D" parent="RigidBody2D" unique_id=848144275]
-polygon = PackedVector2Array(-49.999992, -100, 50.000008, -100, 50.000008, 100, -49.999992, 100)
-uv = PackedVector2Array(664, 95.999985, -88, 95.999985, -88, 304, 664, 304)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1242873765]
-position = Vector2(563, 535)
-physics_material_override = SubResource("PhysicsMaterial_wbfu4")
-
-[node name="Polygon2D" type="Polygon2D" parent="StaticBody2D" unique_id=1041438193]
-polygon = PackedVector2Array(-500.00003, -50.000004, 499.99997, -50.000004, 499.99997, 49.999996, -500.00003, 49.999996)
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1978950255]
-polygon = PackedVector2Array(-500.00003, -50.000004, 499.99997, -50.000004, 499.99997, 49.999996, -500.00003, 49.999996)

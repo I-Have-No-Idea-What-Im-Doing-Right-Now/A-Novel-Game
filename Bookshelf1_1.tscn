@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://2n4orph32vah"]
+
+[ext_resource type="Script" uid="uid://b1o3mogk7u6mi" path="res://BookshelfTile.gd" id="1_ff0ly"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_38or4"]
+
+[node name="Node2D" type="Node2D" unique_id=930534965]
+script = ExtResource("1_ff0ly")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=742250366]
+scale = Vector2(100, 100)
+texture = SubResource("PlaceholderTexture2D_38or4")
+centered = false
