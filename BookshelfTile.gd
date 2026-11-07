@@ -15,13 +15,14 @@ func clear_paths() -> void:
 		_paths[i].delete()
 	_paths.clear()
 
-func start_animation(nextPosition: Vector2) -> void:
+func start_animation(nextPosition: Vector2) -> bool:
 	if nextPosition == targetPos:
-		return
+		return false
 	position = targetPos # Teleport to the end position of last animation if needed
 	animStartPos = position # Make the animation interpolate from the current position
 	targetPos = nextPosition # Make the target position for the animation the passed value
 	_animProgress = 0
+	return true
 
 func step_animation_progress(delta: float) -> void:
 	_animProgress += delta / ANIMLENGTH
@@ -45,7 +46,7 @@ func _process(delta: float) -> void:
 	process_animation(delta)
 
 func shift(direction: Vector2) -> void:
-	#clear_paths()
+	var pathsToAdd: Array[BookshelfPath] = []
 	var normalizedDirection: Vector2i = direction.normalized()
 	
 	# Clear the contents of the current cell
@@ -62,10 +63,13 @@ func shift(direction: Vector2) -> void:
 		
 		# Create a bookshelf path, which adds itself to the level array
 		# and will be deleted when animations finish
-		_paths.push_back(BookshelfPath.new(gridPos))
+		pathsToAdd.push_back(BookshelfPath.new(gridPos))
 		
 		gridPos = nextGridPos
 	
 	# Set the new cell
 	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
-	start_animation(LevelInfo.get_cell_world_position(gridPos.x, gridPos.y))
+	if (start_animation(LevelInfo.get_cell_world_position(gridPos.x, gridPos.y))):
+		# clear paths and add new ones if a new animation was started by movement
+		clear_paths()
+		_paths.append_array(pathsToAdd)
