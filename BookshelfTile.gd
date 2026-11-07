@@ -35,7 +35,7 @@ func process_animation(delta: float) -> void:
 		return
 	if _animProgress == -1: return
 	step_animation_progress(delta)
-	position = animStartPos.lerp(animStartPos.lerp(targetPos, _animProgress), _animProgress)
+	position = animStartPos.lerp(targetPos, _animProgress**2 * (6*_animProgress**3 - 15*_animProgress**2 + 10*_animProgress))
 
 func _ready() -> void:
 	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
