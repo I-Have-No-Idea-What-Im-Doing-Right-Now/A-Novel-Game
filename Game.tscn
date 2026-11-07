@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://o5ss2jnrlwyy"]
 
-[ext_resource type="Script" uid="uid://eh7yio2qwugl" path="res://MaxFPS.gd" id="1_wbfu4"]
-[ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://LevelControler.gd" id="2_u44n3"]
-[ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://1_1Shelf.tscn" id="3_sb48q"]
+[ext_resource type="Script" uid="uid://eh7yio2qwugl" path="res://Scripts/MaxFPS.gd" id="1_wbfu4"]
+[ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://Scripts/LevelControler.gd" id="2_u44n3"]
+[ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://Shelfs/1_1Shelf.tscn" id="3_sb48q"]
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://screenshader.gdshader" id="4_sb48q"]
-[ext_resource type="Script" uid="uid://be5u8unvuxf5" path="res://PlayerControler.gd" id="4_t88pq"]
+[ext_resource type="Script" uid="uid://be5u8unvuxf5" path="res://Scripts/PlayerControler.gd" id="4_t88pq"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_t88pq"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_r0x5m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sb48q"]
 shader = ExtResource("4_sb48q")
@@ -40,7 +40,7 @@ gridPos = Vector2i(5, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=184578801]
 scale = Vector2(100, 100)
-texture = SubResource("PlaceholderTexture2D_t88pq")
+texture = SubResource("PlaceholderTexture2D_r0x5m")
 centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1945500207]
