@@ -1,7 +1,7 @@
 extends Node2D
 class_name BookshelfTile
 
-const ANIMLENGTH: float = 0.2
+const ANIMLENGTH: float = 0.1
 
 @export var gridPos = Vector2i(0, 0)
 var targetPos: Vector2 = Vector2(0, 0)
@@ -15,7 +15,9 @@ func clear_paths() -> void:
 		_paths[i].delete()
 	_paths.clear()
 
-func start_animation(nextPosition: Vector2):
+func start_animation(nextPosition: Vector2) -> void:
+	if nextPosition == targetPos:
+		return
 	position = targetPos # Teleport to the end position of last animation if needed
 	animStartPos = position # Make the animation interpolate from the current position
 	targetPos = nextPosition # Make the target position for the animation the passed value
@@ -43,7 +45,7 @@ func _process(delta: float) -> void:
 	process_animation(delta)
 
 func shift(direction: Vector2) -> void:
-	clear_paths()
+	#clear_paths()
 	var normalizedDirection: Vector2i = direction.normalized()
 	
 	# Clear the contents of the current cell
