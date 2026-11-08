@@ -1,9 +1,14 @@
+@tool
 extends Node2D
 class_name BookshelfTile
 
 const ANIMLENGTH: float = 0.1
 
-@export var gridPos = Vector2i(0, 0)
+@export var gridPos = Vector2i(0, 0):
+	set(value):
+		gridPos = value
+		position = LevelInfo.get_cell_world_position(value.x, value.y)
+
 var animTargetPos: Vector2 = Vector2(0, 0)
 var animStartPos: Vector2 = Vector2(0, 0)
 var _animProgress: float = -1
@@ -41,3 +46,6 @@ func _ready() -> void:
 	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
 	position = LevelInfo.get_cell_world_position(gridPos.x, gridPos.y)
 	animTargetPos = position
+
+func _process(delta: float) -> void:
+	process_animation(delta)

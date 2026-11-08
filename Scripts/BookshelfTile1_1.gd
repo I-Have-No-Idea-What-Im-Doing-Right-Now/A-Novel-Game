@@ -1,9 +1,6 @@
 extends BookshelfTile
 class_name BookshelfTile1_1
 
-func _process(delta: float) -> void:
-	process_animation(delta)
-
 func shift(direction: Vector2) -> void:
 	var pathsToAdd: Array[BookshelfPath] = []
 	var normalizedDirection: Vector2i = direction.normalized()

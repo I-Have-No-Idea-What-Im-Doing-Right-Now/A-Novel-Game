@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://eh7yio2qwugl" path="res://Scripts/MaxFPS.gd" id="1_wbfu4"]
 [ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://Scripts/LevelControler.gd" id="2_u44n3"]
-[ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://Shelfs/1_1Shelf.tscn" id="3_sb48q"]
-[ext_resource type="PackedScene" uid="uid://ce4jp7cyrukia" path="res://Shelfs/T_Shelf.tscn" id="3_t88pq"]
+[ext_resource type="Script" uid="uid://dnqqk5vy8brtb" path="res://Scripts/LinkedShelf.gd" id="3_t88pq"]
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://screenshader.gdshader" id="4_sb48q"]
 [ext_resource type="Script" uid="uid://be5u8unvuxf5" path="res://Scripts/PlayerControler.gd" id="4_t88pq"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_38or4"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_r0x5m"]
 
@@ -23,15 +24,25 @@ editor_draw_limits = true
 [node name="Shelves" type="Node2D" parent="." unique_id=2106947890]
 script = ExtResource("2_u44n3")
 
-[node name="1_1Shelf" parent="Shelves" unique_id=1247912650 instance=ExtResource("3_sb48q")]
-gridPos = Vector2i(0, 1)
-
-[node name="TShelf" parent="Shelves" unique_id=1295342012 instance=ExtResource("3_t88pq")]
+[node name="TShelf" type="Node2D" parent="Shelves" unique_id=1295342012]
+position = Vector2(200, 0)
+script = ExtResource("3_t88pq")
 offsets = Array[Vector2i]([Vector2i(1, 0), Vector2i(2, 0), Vector2i(1, 1)])
+gridPos = Vector2i(2, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Shelves/TShelf" unique_id=551688726]
+scale = Vector2(300, 100)
+texture = SubResource("PlaceholderTexture2D_38or4")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="Shelves/TShelf" unique_id=1888743537]
+scale = Vector2(100, 200)
+texture = SubResource("PlaceholderTexture2D_38or4")
+centered = false
+offset = Vector2(1, 0)
 
 [node name="Player" type="Node2D" parent="." unique_id=1285426224]
 script = ExtResource("4_t88pq")
-gridPos = Vector2i(5, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=184578801]
 scale = Vector2(100, 100)

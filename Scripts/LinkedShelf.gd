@@ -1,9 +1,25 @@
+@tool
 extends BookshelfTile
 class_name LinkedShelf
 
 @export var offsets: Array[Vector2i] = []
+@export_tool_button("Rotate 90º") var rotateCallable: Callable = func():
+	for i in range(offsets.size()):
+		offsets[i] = Vector2i(-offsets[i].y, offsets[i].x) 
+	rotate(PI / 2)
+	var siblingOffset: Vector2
+	var normalizedAngle: int = round(fposmod(rotation_degrees, 360.0))
+	rotation_degrees = normalizedAngle
+	if normalizedAngle == 0: siblingOffset = Vector2(0, 0)
+	if normalizedAngle == 90: siblingOffset = Vector2(0, -1)
+	if normalizedAngle == 180: siblingOffset = Vector2(-1, -1)
+	if normalizedAngle == 270: siblingOffset = Vector2(-1, 0)
+	for child in get_children():
+		if child is Node2D:
+			child.position = siblingOffset * LevelInfo.TILE_SIZE
 
 func _ready() -> void:
+	if Engine.is_editor_hint(): return
 	super()
 	
 	# Register cells in level for all offsets
@@ -15,7 +31,8 @@ func _ready() -> void:
 		offsets.push_back(Vector2i(0, 0))
 
 func _process(delta: float) -> void:
-	process_animation(delta)
+	if Engine.is_editor_hint(): return
+	super(delta)
 
 func shift(direction: Vector2) -> void:
 	var pathsToAdd: Array[BookshelfPath] = []
