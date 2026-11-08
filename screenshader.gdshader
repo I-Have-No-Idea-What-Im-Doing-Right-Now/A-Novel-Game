@@ -35,7 +35,7 @@ void fragment() {
 	
 	vec2 distortedUv = crt_distort(SCREEN_UV);
 	vec2 clampedUv = clamp(distortedUv, 0.0, 1.0);
-	vec3 col = textureLod(SCREEN_TEX, clampedUv, 0.8).rgb;
+	vec3 col = textureLod(SCREEN_TEX, clampedUv, 0.5).rgb;
 	
 	// Code from https://godotshaders.com/shader/crt-lite-scanlines-curved-glass-and-vignette/
 	vec2 half_size = vec2(aspect, 1.0);
@@ -48,7 +48,7 @@ void fragment() {
 	// Scanline code from https://godotshaders.com/shader/crt-lite-scanlines-curved-glass-and-vignette/
 	// scanlines are laid on the screen's own pixel rows: every line has the same
 	// height and a soft cosine profile, so they never beat into moire bands
-	float line = (FRAGCOORD.y + TIME * -10.0 + random(UV) * 2.0) / 10.0;
+	float line = (UV.y + TIME * -0.02 + random(UV) * 0.0) * 80.0;
 	float s = 0.5 + 0.5 * cos(line * TAU);
 	// bright pixels bloom across the gap, like a real beam
 	float lum = dot(col, vec3(0.3, 0.59, 0.11));

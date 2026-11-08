@@ -1,0 +1,81 @@
+extends Node2D
+class_name PlayerControler
+
+const ANIMLENGTH = 0.05
+
+@export var gridPos: Vector2i = Vector2i(0, 0)
+var _animProgress: float = -1
+var animStartPos: Vector2
+var targetPos: Vector2
+
+var timeSinceInput: float = 0
+
+func start_animation(nextPosition: Vector2) -> bool:
+	if nextPosition == targetPos:
+		return false
+	position = targetPos # Teleport to the end position of last animation if needed
+	animStartPos = position # Make the animation interpolate from the current position
+	targetPos = nextPosition # Make the target position for the animation the passed value
+	_animProgress = 0
+	return true
+
+func step_animation_progress(delta: float) -> void:
+	_animProgress += delta / ANIMLENGTH
+	_animProgress = clampf(_animProgress, 0, 1)
+
+func process_animation(delta: float) -> void:
+	if _animProgress == 1:
+		_animProgress = -1
+		return
+	if _animProgress == -1: return
+	step_animation_progress(delta)
+	position = animStartPos.lerp(targetPos, _animProgress**2 * (6*_animProgress**3 - 15*_animProgress**2 + 10*_animProgress))
+
+func process_input(delta: float) -> void:
+	const repeatDelay: float = 0.35
+	
+	timeSinceInput += delta
+	if Input.is_action_just_pressed("MoveUp"):
+		timeSinceInput = 0
+		move(Vector2.UP)
+	elif Input.is_action_just_pressed("MoveDown"):
+		timeSinceInput = 0
+		move(Vector2.DOWN)
+	elif Input.is_action_just_pressed("MoveLeft"):
+		timeSinceInput = 0
+		move(Vector2.LEFT)
+	elif Input.is_action_just_pressed("MoveRight"):
+		timeSinceInput = 0
+		move(Vector2.RIGHT)
+	
+	var shouldRepeat: bool = timeSinceInput >= repeatDelay and _animProgress == -1
+	if Input.is_action_pressed("MoveUp") and shouldRepeat:
+		move(Vector2.UP)
+	elif Input.is_action_pressed("MoveDown") and shouldRepeat:
+		move(Vector2.DOWN)
+	elif Input.is_action_pressed("MoveLeft") and shouldRepeat:
+		move(Vector2.LEFT)
+	elif Input.is_action_pressed("MoveRight") and shouldRepeat:
+		move(Vector2.RIGHT)
+
+func move(direction: Vector2):
+	var newGridPos = gridPos + Vector2i(direction.normalized())
+	if (not LevelInfo.cell_is_in_bounds(newGridPos.x, newGridPos.y)): return
+	if (LevelInfo.get_level_cell(newGridPos.x, newGridPos.y) != null): return
+	
+	LevelInfo.clear_level_cell(gridPos.x, gridPos.y)
+	gridPos = newGridPos
+	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
+	start_animation(LevelInfo.get_cell_world_position(gridPos.x, gridPos.y))
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	position = LevelInfo.get_cell_world_position(gridPos.x, gridPos.y)
+	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
+	animStartPos = position
+	targetPos = position
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	process_animation(delta)
+	process_input(delta)
