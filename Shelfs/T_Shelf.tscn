@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ce4jp7cyrukia"]
+
+[ext_resource type="Script" uid="uid://dnqqk5vy8brtb" path="res://Scripts/t_shelf.gd" id="1_d0stk"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_38or4"]
+
+[node name="TShelf" type="Node2D" unique_id=1295342012]
+script = ExtResource("1_d0stk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=551688726]
+scale = Vector2(300, 100)
+texture = SubResource("PlaceholderTexture2D_38or4")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1888743537]
+position = Vector2(100, 0)
+scale = Vector2(100, 200)
+texture = SubResource("PlaceholderTexture2D_38or4")
+centered = false

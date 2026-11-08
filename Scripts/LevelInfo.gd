@@ -4,7 +4,7 @@ class_name LevelInfo
 const TILE_SIZE: int = 100
 
 static var levelWidth: int = 19
-static var levelHeight: int = 11
+static var levelHeight: int = 10
 static var level: Array
 
 static func clear_level_cell(x: int, y: int) -> void:
