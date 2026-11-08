@@ -1,5 +1,5 @@
 extends Node2D
-class_name player
+class_name PlayerControler
 
 const ANIMLENGTH = 0.05
 
@@ -7,6 +7,8 @@ const ANIMLENGTH = 0.05
 var _animProgress: float = -1
 var animStartPos: Vector2
 var targetPos: Vector2
+
+var timeSinceInput: float = 0
 
 func start_animation(nextPosition: Vector2) -> bool:
 	if nextPosition == targetPos:
@@ -29,6 +31,33 @@ func process_animation(delta: float) -> void:
 	step_animation_progress(delta)
 	position = animStartPos.lerp(targetPos, _animProgress**2 * (6*_animProgress**3 - 15*_animProgress**2 + 10*_animProgress))
 
+func process_input(delta: float) -> void:
+	const repeatDelay: float = 0.35
+	
+	timeSinceInput += delta
+	if Input.is_action_just_pressed("MoveUp"):
+		timeSinceInput = 0
+		move(Vector2.UP)
+	elif Input.is_action_just_pressed("MoveDown"):
+		timeSinceInput = 0
+		move(Vector2.DOWN)
+	elif Input.is_action_just_pressed("MoveLeft"):
+		timeSinceInput = 0
+		move(Vector2.LEFT)
+	elif Input.is_action_just_pressed("MoveRight"):
+		timeSinceInput = 0
+		move(Vector2.RIGHT)
+	
+	var shouldRepeat: bool = timeSinceInput >= repeatDelay and _animProgress == -1
+	if Input.is_action_pressed("MoveUp") and shouldRepeat:
+		move(Vector2.UP)
+	elif Input.is_action_pressed("MoveDown") and shouldRepeat:
+		move(Vector2.DOWN)
+	elif Input.is_action_pressed("MoveLeft") and shouldRepeat:
+		move(Vector2.LEFT)
+	elif Input.is_action_pressed("MoveRight") and shouldRepeat:
+		move(Vector2.RIGHT)
+
 func move(direction: Vector2):
 	var newGridPos = gridPos + Vector2i(direction.normalized())
 	if (not LevelInfo.cell_is_in_bounds(newGridPos.x, newGridPos.y)): return
@@ -49,13 +78,4 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	process_animation(delta)
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("MoveUp"):
-		move(Vector2.UP)
-	elif event.is_action_pressed("MoveDown"):
-		move(Vector2.DOWN)
-	elif event.is_action_pressed("MoveLeft"):
-		move(Vector2.LEFT)
-	elif event.is_action_pressed("MoveRight"):
-		move(Vector2.RIGHT)
+	process_input(delta)
