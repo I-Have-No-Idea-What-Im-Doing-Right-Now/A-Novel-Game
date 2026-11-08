@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cdhb72tda5yxe"]
+
+[ext_resource type="Script" uid="uid://dnqqk5vy8brtb" path="res://Scripts/LinkedShelf.gd" id="1_q4ysg"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ufiv0"]
+
+[node name="LShelf" type="Node2D" unique_id=1588990465]
+script = ExtResource("1_q4ysg")
+offsets = Array[Vector2i]([Vector2i(0, 1), Vector2i(0, 2), Vector2i(1, 2)])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=996322939]
+scale = Vector2(100, 300)
+texture = SubResource("PlaceholderTexture2D_ufiv0")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1267424445]
+position = Vector2(0, 200)
+scale = Vector2(200, 100)
+texture = SubResource("PlaceholderTexture2D_ufiv0")
+centered = false
