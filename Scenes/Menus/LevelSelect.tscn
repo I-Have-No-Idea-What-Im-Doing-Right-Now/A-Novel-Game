@@ -56,26 +56,31 @@ alignment = 1
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "1"
 
 [node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=94792406]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "2"
 
 [node name="Button3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=853469382]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "3"
 
 [node name="Button4" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1125794631]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "4"
 
 [node name="Button5" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2099203997]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "5"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1847171521]
 layout_mode = 2
@@ -87,26 +92,31 @@ alignment = 1
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "6"
 
 [node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1854694496]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "7"
 
 [node name="Button3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1667293805]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "8"
 
 [node name="Button4" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1259698244]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "9"
 
 [node name="Button5" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1365857833]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "10"
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1502652347]
 layout_mode = 2
@@ -118,26 +128,31 @@ alignment = 1
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "11"
 
 [node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1752227019]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "12"
 
 [node name="Button3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=507885129]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "13"
 
 [node name="Button4" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1294691901]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "14"
 
 [node name="Button5" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1198971158]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "15"
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=14123496]
 layout_mode = 2
@@ -149,26 +164,31 @@ alignment = 1
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "16"
 
 [node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1559563203]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "17"
 
 [node name="Button3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1556433992]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "18"
 
 [node name="Button4" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1732254929]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "19"
 
 [node name="Button5" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1936949704]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = ExtResource("1_4o7q4")
+text = "20"
 
 [node name="LevelSelectBack" type="Button" parent="." unique_id=4996772]
 layout_mode = 1
