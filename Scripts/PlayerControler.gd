@@ -35,27 +35,27 @@ func process_input(delta: float) -> void:
 	const repeatDelay: float = 0.35
 	
 	timeSinceInput += delta
-	if Input.is_action_just_pressed("MoveUp"):
+	if Input.is_action_just_pressed("MoveUp", true):
 		timeSinceInput = 0
 		move(Vector2.UP)
-	elif Input.is_action_just_pressed("MoveDown"):
+	elif Input.is_action_just_pressed("MoveDown", true):
 		timeSinceInput = 0
 		move(Vector2.DOWN)
-	elif Input.is_action_just_pressed("MoveLeft"):
+	elif Input.is_action_just_pressed("MoveLeft", true):
 		timeSinceInput = 0
 		move(Vector2.LEFT)
-	elif Input.is_action_just_pressed("MoveRight"):
+	elif Input.is_action_just_pressed("MoveRight", true):
 		timeSinceInput = 0
 		move(Vector2.RIGHT)
 	
 	var shouldRepeat: bool = timeSinceInput >= repeatDelay and _animProgress == -1
-	if Input.is_action_pressed("MoveUp") and shouldRepeat:
+	if Input.is_action_pressed("MoveUp", true) and shouldRepeat:
 		move(Vector2.UP)
-	elif Input.is_action_pressed("MoveDown") and shouldRepeat:
+	elif Input.is_action_pressed("MoveDown", true) and shouldRepeat:
 		move(Vector2.DOWN)
-	elif Input.is_action_pressed("MoveLeft") and shouldRepeat:
+	elif Input.is_action_pressed("MoveLeft", true) and shouldRepeat:
 		move(Vector2.LEFT)
-	elif Input.is_action_pressed("MoveRight") and shouldRepeat:
+	elif Input.is_action_pressed("MoveRight", true) and shouldRepeat:
 		move(Vector2.RIGHT)
 
 func move(direction: Vector2):
