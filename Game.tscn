@@ -17,11 +17,11 @@ shader_parameter/DistortionCoeff = 0.05
 [node name="SceneRootNode2D" type="Node2D" unique_id=1834893320]
 script = ExtResource("1_wbfu4")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=448465448]
-position = Vector2(0, 2)
-anchor_mode = 0
+[node name="Camera2D" type="Camera2D" parent="." unique_id=448465448 node_paths=PackedStringArray("player")]
+position = Vector2(960, 540)
 editor_draw_limits = true
 script = ExtResource("2_3mrqo")
+player = NodePath("../Player")
 
 [node name="Shelves" type="Node2D" parent="." unique_id=2106947890]
 script = ExtResource("2_u44n3")
