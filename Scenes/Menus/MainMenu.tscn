@@ -34,43 +34,21 @@ mouse_filter = 2
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3
+anchor_top = 0.185
 anchor_right = 0.7
 anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 2
 theme_override_constants/separation = 100
 alignment = 1
 
-[node name="Title" type="Label" parent="VBoxContainer" unique_id=1324186851]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("3_mc63j")
-theme_override_font_sizes/font_size = 120
-text = "PLACEHOLDER NAME"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="LevelsContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1064217999]
-layout_mode = 2
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 80
-theme_override_constants/margin_bottom = 0
-
-[node name="Levels" type="Button" parent="VBoxContainer/LevelsContainer" unique_id=757908659]
+[node name="Levels" type="Button" parent="VBoxContainer" unique_id=757908659]
 custom_minimum_size = Vector2(648, 150)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_q15nq")
 text = "Levels"
 
-[node name="OptionsContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1724283802]
-layout_mode = 2
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 80
-theme_override_constants/margin_bottom = 0
-
-[node name="Options" type="Button" parent="VBoxContainer/OptionsContainer" unique_id=1860516525]
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=1860516525]
 custom_minimum_size = Vector2(0, 150)
 custom_maximum_size = Vector2(-1, 150)
 layout_mode = 2
@@ -78,14 +56,7 @@ size_flags_vertical = 4
 theme = ExtResource("4_q15nq")
 text = "Options"
 
-[node name="QuitContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1782328448]
-layout_mode = 2
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 80
-theme_override_constants/margin_bottom = 0
-
-[node name="Quit" type="Button" parent="VBoxContainer/QuitContainer" unique_id=445001949]
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=445001949]
 custom_minimum_size = Vector2(0, 150)
 custom_maximum_size = Vector2(-1, 150)
 layout_mode = 2
@@ -93,6 +64,22 @@ size_flags_vertical = 4
 theme = ExtResource("4_q15nq")
 text = "Quit"
 
-[connection signal="pressed" from="VBoxContainer/LevelsContainer/Levels" to="." method="_on_levels_pressed"]
-[connection signal="pressed" from="VBoxContainer/OptionsContainer/Options" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="VBoxContainer/QuitContainer/Quit" to="." method="_on_quit_pressed"]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=644352794]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.185
+offset_right = 0.5300293
+offset_bottom = 0.19999695
+
+[node name="Title" type="Label" parent="CenterContainer" unique_id=1324186851]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_mc63j")
+theme_override_font_sizes/font_size = 120
+text = "PLACEHOLDER NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/Levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
