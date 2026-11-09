@@ -1,23 +1,25 @@
 [gd_scene format=3 uid="uid://bsf0s2fljuh4u"]
 
-[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://screenshader.gdshader" id="1_h7a2f"]
-[ext_resource type="Theme" uid="uid://bhqcg2f5qfviu" path="res://UI/Themes/ButtonTheme.tres" id="2_h7a2f"]
-[ext_resource type="FontFile" uid="uid://pdyktheqod6h" path="res://UI/Fonts/Redaction35/Redaction35-Regular.ttf" id="2_qoqlk"]
+[ext_resource type="Script" uid="uid://bmlnkncq2lor0" path="res://UiActions.gd" id="1_tfrft"]
+[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://screenshader.gdshader" id="2_uv623"]
+[ext_resource type="FontFile" uid="uid://pdyktheqod6h" path="res://UI/Fonts/Redaction35/Redaction35-Regular.ttf" id="3_mc63j"]
+[ext_resource type="Theme" uid="uid://bhqcg2f5qfviu" path="res://UI/Themes/ButtonTheme.tres" id="4_q15nq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iwfq2"]
-shader = ExtResource("1_h7a2f")
+shader = ExtResource("2_uv623")
 shader_parameter/DistortionCoeff = 0.05
 
-[node name="Control" type="Control" unique_id=1266025433]
+[node name="MainMenu" type="Control" unique_id=1266025433]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_tfrft")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=355132878]
-layer = -99999
+layer = 999
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=698637438]
 material = SubResource("ShaderMaterial_iwfq2")
@@ -26,6 +28,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=714290178]
 layout_mode = 1
@@ -38,54 +41,58 @@ grow_vertical = 2
 theme_override_constants/separation = 100
 alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1324186851]
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1324186851]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_qoqlk")
+theme_override_fonts/font = ExtResource("3_mc63j")
 theme_override_font_sizes/font_size = 120
 text = "PLACEHOLDER NAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1064217999]
+[node name="LevelsContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1064217999]
 layout_mode = 2
 theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 0
 
-[node name="Button" type="Button" parent="VBoxContainer/MarginContainer" unique_id=757908659]
+[node name="Levels" type="Button" parent="VBoxContainer/LevelsContainer" unique_id=757908659]
 custom_minimum_size = Vector2(648, 150)
 layout_mode = 2
 size_flags_vertical = 4
-theme = ExtResource("2_h7a2f")
+theme = ExtResource("4_q15nq")
 text = "Levels"
 
-[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=1724283802]
+[node name="OptionsContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1724283802]
 layout_mode = 2
 theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 0
 
-[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer2" unique_id=1860516525]
+[node name="Options" type="Button" parent="VBoxContainer/OptionsContainer" unique_id=1860516525]
 custom_minimum_size = Vector2(0, 150)
 custom_maximum_size = Vector2(-1, 150)
 layout_mode = 2
 size_flags_vertical = 4
-theme = ExtResource("2_h7a2f")
+theme = ExtResource("4_q15nq")
 text = "Options"
 
-[node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer" unique_id=1782328448]
+[node name="QuitContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1782328448]
 layout_mode = 2
 theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 0
 
-[node name="Button3" type="Button" parent="VBoxContainer/MarginContainer3" unique_id=445001949]
+[node name="Quit" type="Button" parent="VBoxContainer/QuitContainer" unique_id=445001949]
 custom_minimum_size = Vector2(0, 150)
 custom_maximum_size = Vector2(-1, 150)
 layout_mode = 2
 size_flags_vertical = 4
-theme = ExtResource("2_h7a2f")
+theme = ExtResource("4_q15nq")
 text = "Quit"
+
+[connection signal="pressed" from="VBoxContainer/LevelsContainer/Levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="VBoxContainer/OptionsContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitContainer/Quit" to="." method="_on_quit_pressed"]
