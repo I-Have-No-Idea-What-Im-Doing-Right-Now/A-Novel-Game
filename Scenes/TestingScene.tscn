@@ -3,10 +3,13 @@
 [ext_resource type="Script" uid="uid://eh7yio2qwugl" path="res://Scripts/MaxFPS.gd" id="1_wbfu4"]
 [ext_resource type="Script" uid="uid://bh4qv5ii7hdbd" path="res://CameraPan.gd" id="2_3mrqo"]
 [ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://Scripts/LevelControler.gd" id="2_u44n3"]
-[ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://Shelves/1_1Shelf.tscn" id="3_sb48q"]
-[ext_resource type="PackedScene" uid="uid://ce4jp7cyrukia" path="res://Shelves/T_Shelf.tscn" id="3_t88pq"]
+[ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://Scenes/Level Parts/Shelves/1_1Shelf.tscn" id="3_sb48q"]
+[ext_resource type="PackedScene" uid="uid://ce4jp7cyrukia" path="res://Scenes/Level Parts/Shelves/T_Shelf.tscn" id="3_t88pq"]
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://screenshader.gdshader" id="4_sb48q"]
 [ext_resource type="Script" uid="uid://be5u8unvuxf5" path="res://Scripts/PlayerControler.gd" id="4_t88pq"]
+[ext_resource type="PackedScene" uid="uid://c84016n1cvoro" path="res://Scenes/Level Parts/Wall.tscn" id="6_y1la5"]
+[ext_resource type="FontFile" uid="uid://deoxjy7s4j1ro" path="res://UI/Fonts/Redaction35/Redaction35-Bold.ttf" id="8_ij6p1"]
+[ext_resource type="Script" uid="uid://dsxy7s44fda0n" path="res://Scenes/TimerControler.gd" id="10_0cmuq"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_r0x5m"]
 
@@ -23,28 +26,32 @@ editor_draw_limits = true
 script = ExtResource("2_3mrqo")
 player = NodePath("../Player")
 
-[node name="Shelves" type="Node2D" parent="." unique_id=2106947890]
+[node name="Level" type="Node2D" parent="." unique_id=2106947890]
 script = ExtResource("2_u44n3")
 
-[node name="TShelf" parent="Shelves" unique_id=1295342012 instance=ExtResource("3_t88pq")]
+[node name="TShelf" parent="Level" unique_id=1295342012 instance=ExtResource("3_t88pq")]
 position = Vector2(400, 200)
 rotation = 4.712389
 offsets = Array[Vector2i]([Vector2i(0, -1), Vector2i(0, -2), Vector2i(1, -1)])
 gridPos = Vector2i(4, 2)
 
-[node name="Sprite2D" parent="Shelves/TShelf" index="0" unique_id=551688726]
+[node name="Sprite2D" parent="Level/TShelf" index="0" unique_id=551688726]
 position = Vector2(-100, 0)
 
-[node name="Sprite2D2" parent="Shelves/TShelf" index="1" unique_id=1888743537]
+[node name="Sprite2D2" parent="Level/TShelf" index="1" unique_id=1888743537]
 position = Vector2(-100, 0)
 
-[node name="1_1Shelf" parent="Shelves" unique_id=1247912650 instance=ExtResource("3_sb48q")]
+[node name="1_1Shelf" parent="Level" unique_id=1247912650 instance=ExtResource("3_sb48q")]
 position = Vector2(200, 200)
 gridPos = Vector2i(2, 2)
 
-[node name="1_1Shelf2" parent="Shelves" unique_id=94801179 instance=ExtResource("3_sb48q")]
+[node name="1_1Shelf2" parent="Level" unique_id=94801179 instance=ExtResource("3_sb48q")]
 position = Vector2(0, 300)
 gridPos = Vector2i(0, 3)
+
+[node name="Wall" parent="Level" unique_id=1767437321 instance=ExtResource("6_y1la5")]
+position = Vector2(900, 0)
+gridPos = Vector2i(9, 0)
 
 [node name="Player" type="Node2D" parent="." unique_id=1285426224]
 script = ExtResource("4_t88pq")
@@ -54,9 +61,9 @@ scale = Vector2(100, 100)
 texture = SubResource("PlaceholderTexture2D_r0x5m")
 centered = false
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1945500207]
+[node name="CRT Effect" type="CanvasLayer" parent="." unique_id=1945500207]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1245606209]
+[node name="ColorRect" type="ColorRect" parent="CRT Effect" unique_id=1245606209]
 material = SubResource("ShaderMaterial_sb48q")
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,4 +71,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[editable path="Shelves/TShelf"]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=183760516]
+
+[node name="Label" type="Label" parent="HUD" unique_id=1881264019]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.089
+offset_bottom = -73.12
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("8_ij6p1")
+theme_override_font_sizes/font_size = 80
+text = "90"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_0cmuq")
+
+[editable path="Level/TShelf"]
