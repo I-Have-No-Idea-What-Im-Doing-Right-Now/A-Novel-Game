@@ -19,7 +19,7 @@ grow_vertical = 2
 script = ExtResource("1_tfrft")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=355132878]
-layer = 999
+layer = -10
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=698637438]
 material = SubResource("ShaderMaterial_iwfq2")
