@@ -5,17 +5,23 @@
 [ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://Scripts/LevelControler.gd" id="2_u44n3"]
 [ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://Scenes/Level Parts/Shelves/1_1Shelf.tscn" id="3_sb48q"]
 [ext_resource type="PackedScene" uid="uid://ce4jp7cyrukia" path="res://Scenes/Level Parts/Shelves/T_Shelf.tscn" id="3_t88pq"]
-[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://screenshader.gdshader" id="4_sb48q"]
+[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://CRTEffects.gdshader" id="4_sb48q"]
 [ext_resource type="Script" uid="uid://be5u8unvuxf5" path="res://Scripts/PlayerControler.gd" id="4_t88pq"]
 [ext_resource type="PackedScene" uid="uid://c84016n1cvoro" path="res://Scenes/Level Parts/Wall.tscn" id="6_y1la5"]
 [ext_resource type="FontFile" uid="uid://deoxjy7s4j1ro" path="res://UI/Fonts/Redaction35/Redaction35-Bold.ttf" id="8_ij6p1"]
 [ext_resource type="Script" uid="uid://dsxy7s44fda0n" path="res://Scenes/TimerControler.gd" id="10_0cmuq"]
+[ext_resource type="Shader" uid="uid://c1ga6qiig4bpe" path="res://LowTime.gdshader" id="11_ajpt7"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_r0x5m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sb48q"]
 shader = ExtResource("4_sb48q")
 shader_parameter/DistortionCoeff = 0.05
+shader_parameter/timeLeft = 1000.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_38or4"]
+shader = ExtResource("11_ajpt7")
+shader_parameter/timeLeft = 1000.0
 
 [node name="SceneRootNode2D" type="Node2D" unique_id=1834893320]
 script = ExtResource("1_wbfu4")
@@ -61,9 +67,23 @@ scale = Vector2(100, 100)
 texture = SubResource("PlaceholderTexture2D_r0x5m")
 centered = false
 
-[node name="CRT Effect" type="CanvasLayer" parent="." unique_id=1945500207]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1945500207]
 
-[node name="ColorRect" type="ColorRect" parent="CRT Effect" unique_id=1245606209]
+[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=1881264019 node_paths=PackedStringArray("lowTimeFlash")]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.089
+offset_bottom = -0.12000275
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("8_ij6p1")
+theme_override_font_sizes/font_size = 80
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_0cmuq")
+lowTimeFlash = NodePath("../LowTimeFlash")
+
+[node name="CRT Effect" type="ColorRect" parent="CanvasLayer" unique_id=1245606209]
 material = SubResource("ShaderMaterial_sb48q")
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,19 +91,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=183760516]
-
-[node name="Label" type="Label" parent="HUD" unique_id=1881264019]
-anchors_preset = -1
+[node name="LowTimeFlash" type="ColorRect" parent="CanvasLayer" unique_id=291161412]
+material = SubResource("ShaderMaterial_38or4")
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.089
-offset_bottom = -73.12
+anchor_bottom = 1.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("8_ij6p1")
-theme_override_font_sizes/font_size = 80
-text = "90"
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("10_0cmuq")
+grow_vertical = 2
+color = Color(1, 0.32156864, 0.21176471, 1)
 
 [editable path="Level/TShelf"]

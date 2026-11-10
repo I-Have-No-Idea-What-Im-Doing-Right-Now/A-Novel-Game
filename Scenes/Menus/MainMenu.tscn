@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://bsf0s2fljuh4u"]
 
 [ext_resource type="Script" uid="uid://bmlnkncq2lor0" path="res://UiActions.gd" id="1_tfrft"]
-[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://screenshader.gdshader" id="2_uv623"]
+[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://CRTEffects.gdshader" id="2_uv623"]
 [ext_resource type="FontFile" uid="uid://pdyktheqod6h" path="res://UI/Fonts/Redaction35/Redaction35-Regular.ttf" id="3_mc63j"]
 [ext_resource type="Theme" uid="uid://bhqcg2f5qfviu" path="res://UI/Themes/ButtonTheme.tres" id="4_q15nq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iwfq2"]
 shader = ExtResource("2_uv623")
 shader_parameter/DistortionCoeff = 0.05
+shader_parameter/timeLeft = 1000.0
 
 [node name="MainMenu" type="Control" unique_id=1266025433]
 layout_mode = 3
