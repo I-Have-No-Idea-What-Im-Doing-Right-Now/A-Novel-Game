@@ -32,8 +32,6 @@ func shift_all(direction: Vector2) -> void:
 				var cell = levelCopy[i + (j * LevelInfo.levelWidth)]
 				if cell is BookshelfTile:
 					cell.shift(direction)
-	
-	# TODO: IMPLEMENT LARGE BLOCKS
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ShiftUp"):

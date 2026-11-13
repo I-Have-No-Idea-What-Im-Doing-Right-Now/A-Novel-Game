@@ -1,7 +1,7 @@
 extends Node
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	get_window().close_requested.emit()
 	
 func _on_options_pressed() -> void:
 	pass

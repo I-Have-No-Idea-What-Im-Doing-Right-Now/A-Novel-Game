@@ -5,14 +5,50 @@
 [ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://Scripts/LevelControler.gd" id="2_u44n3"]
 [ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://Scenes/Level Parts/Shelves/1_1Shelf.tscn" id="3_sb48q"]
 [ext_resource type="PackedScene" uid="uid://ce4jp7cyrukia" path="res://Scenes/Level Parts/Shelves/T_Shelf.tscn" id="3_t88pq"]
+[ext_resource type="PackedScene" uid="uid://bkctgnjfjyqiw" path="res://Scenes/Level Parts/FinishTile.tscn" id="4_imgje"]
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://CRTEffects.gdshader" id="4_sb48q"]
 [ext_resource type="Script" uid="uid://be5u8unvuxf5" path="res://Scripts/PlayerControler.gd" id="4_t88pq"]
 [ext_resource type="PackedScene" uid="uid://c84016n1cvoro" path="res://Scenes/Level Parts/Wall.tscn" id="6_y1la5"]
 [ext_resource type="FontFile" uid="uid://deoxjy7s4j1ro" path="res://UI/Fonts/Redaction35/Redaction35-Bold.ttf" id="8_ij6p1"]
-[ext_resource type="Script" uid="uid://dsxy7s44fda0n" path="res://Scenes/TimerControler.gd" id="10_0cmuq"]
+[ext_resource type="Texture2D" uid="uid://blywkqubb2mdr" path="res://Sprites/Player.png" id="9_05r3a"]
+[ext_resource type="Script" uid="uid://dsxy7s44fda0n" path="res://Scripts/TimerControler.gd" id="10_0cmuq"]
 [ext_resource type="Shader" uid="uid://c1ga6qiig4bpe" path="res://LowTime.gdshader" id="11_ajpt7"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_r0x5m"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_53aqy"]
+atlas = ExtResource("9_05r3a")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvi8k"]
+atlas = ExtResource("9_05r3a")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vymqe"]
+atlas = ExtResource("9_05r3a")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcn5q"]
+atlas = ExtResource("9_05r3a")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_38or4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53aqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvi8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vymqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcn5q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sb48q"]
 shader = ExtResource("4_sb48q")
@@ -34,6 +70,10 @@ player = NodePath("../Player")
 
 [node name="Level" type="Node2D" parent="." unique_id=2106947890]
 script = ExtResource("2_u44n3")
+
+[node name="FinishTile" parent="Level" unique_id=894600562 instance=ExtResource("4_imgje")]
+position = Vector2(700, 300)
+gridPos = Vector2i(7, 3)
 
 [node name="TShelf" parent="Level" unique_id=1295342012 instance=ExtResource("3_t88pq")]
 position = Vector2(400, 200)
@@ -59,12 +99,16 @@ gridPos = Vector2i(0, 3)
 position = Vector2(900, 0)
 gridPos = Vector2i(9, 0)
 
-[node name="Player" type="Node2D" parent="." unique_id=1285426224]
+[node name="Player" type="Node2D" parent="." unique_id=1285426224 node_paths=PackedStringArray("sprite")]
 script = ExtResource("4_t88pq")
+sprite = NodePath("AnimatedSprite2D")
+levelToUnlock = null
 
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=184578801]
-scale = Vector2(100, 100)
-texture = SubResource("PlaceholderTexture2D_r0x5m")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1605632847]
+texture_filter = 1
+scale = Vector2(6.25, 6.25)
+sprite_frames = SubResource("SpriteFrames_38or4")
+frame_progress = 0.20088103
 centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1945500207]
@@ -77,7 +121,7 @@ offset_bottom = -0.12000275
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("8_ij6p1")
 theme_override_font_sizes/font_size = 80
-text = "10"
+text = "999"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("10_0cmuq")
@@ -98,6 +142,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 0.32156864, 0.21176471, 1)
+color = Color(0.70498407, 0, 0.13417605, 1)
 
 [editable path="Level/TShelf"]

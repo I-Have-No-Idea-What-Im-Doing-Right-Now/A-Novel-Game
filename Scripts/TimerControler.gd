@@ -13,8 +13,10 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	currentTime -= delta
-	if currentTime <= 0.0:
-		currentTime = 0
+	
 	(lowTimeFlash.material as ShaderMaterial).set_shader_parameter("timeLeft", currentTime)
 	text = str(currentTime).pad_decimals(1)
-	
+	if currentTime <= 0.0:
+		text = "0"
+	if currentTime < -1:
+		get_tree().change_scene_to_file("res://Scenes/Menus/LevelSelect.tscn")

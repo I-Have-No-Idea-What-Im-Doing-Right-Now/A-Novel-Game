@@ -1,9 +1,16 @@
+@tool
 extends Node2D
 class_name PlayerControler
 
 const ANIMLENGTH = 0.05
+@export var sprite: AnimatedSprite2D
+@export var levelToUnlock: int = 2
 
-@export var gridPos: Vector2i = Vector2i(0, 0)
+@export var gridPos = Vector2i(0, 0):
+	set(value):
+		gridPos = value
+		position = LevelInfo.get_cell_world_position(value.x, value.y)
+
 var _animProgress: float = -1
 var animStartPos: Vector2
 var targetPos: Vector2
@@ -23,9 +30,11 @@ func step_animation_progress(delta: float) -> void:
 	_animProgress += delta / ANIMLENGTH
 	_animProgress = clampf(_animProgress, 0, 1)
 
+
 func process_animation(delta: float) -> void:
 	if _animProgress == 1:
 		_animProgress = -1
+		sprite.frame = (sprite.frame + 1) % 4
 		return
 	if _animProgress == -1: return
 	step_animation_progress(delta)
@@ -61,7 +70,16 @@ func process_input(delta: float) -> void:
 func move(direction: Vector2):
 	var newGridPos = gridPos + Vector2i(direction.normalized())
 	if (not LevelInfo.cell_is_in_bounds(newGridPos.x, newGridPos.y)): return
-	if (LevelInfo.get_level_cell(newGridPos.x, newGridPos.y) != null): return
+	
+	var nextCell = LevelInfo.get_level_cell(newGridPos.x, newGridPos.y)
+	if (nextCell != null) and not nextCell is FinishTile : return
+	
+	if nextCell is FinishTile:
+		var levels = PlayerSave.data.get("levels_unlocked")
+		if levels is Array:
+			if not levels.has(levelToUnlock): levels.append(levelToUnlock)
+		get_tree().change_scene_to_file("res://Scenes/Menus/LevelSelect.tscn")
+		return
 	
 	LevelInfo.clear_level_cell(gridPos.x, gridPos.y)
 	gridPos = newGridPos
@@ -70,6 +88,7 @@ func move(direction: Vector2):
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if Engine.is_editor_hint(): return
 	position = LevelInfo.get_cell_world_position(gridPos.x, gridPos.y)
 	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
 	animStartPos = position
@@ -77,5 +96,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Engine.is_editor_hint(): return
 	process_animation(delta)
 	process_input(delta)
