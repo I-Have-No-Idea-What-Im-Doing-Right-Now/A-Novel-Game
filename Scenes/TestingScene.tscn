@@ -6,13 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://Scenes/Level Parts/Shelves/1_1Shelf.tscn" id="3_sb48q"]
 [ext_resource type="PackedScene" uid="uid://ce4jp7cyrukia" path="res://Scenes/Level Parts/Shelves/T_Shelf.tscn" id="3_t88pq"]
 [ext_resource type="PackedScene" uid="uid://bkctgnjfjyqiw" path="res://Scenes/Level Parts/FinishTile.tscn" id="4_imgje"]
-[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://CRTEffects.gdshader" id="4_sb48q"]
+[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="4_sb48q"]
 [ext_resource type="Script" uid="uid://be5u8unvuxf5" path="res://Scripts/PlayerControler.gd" id="4_t88pq"]
 [ext_resource type="PackedScene" uid="uid://c84016n1cvoro" path="res://Scenes/Level Parts/Wall.tscn" id="6_y1la5"]
 [ext_resource type="FontFile" uid="uid://deoxjy7s4j1ro" path="res://UI/Fonts/Redaction35/Redaction35-Bold.ttf" id="8_ij6p1"]
 [ext_resource type="Texture2D" uid="uid://blywkqubb2mdr" path="res://Sprites/Player.png" id="9_05r3a"]
 [ext_resource type="Script" uid="uid://dsxy7s44fda0n" path="res://Scripts/TimerControler.gd" id="10_0cmuq"]
-[ext_resource type="Shader" uid="uid://c1ga6qiig4bpe" path="res://LowTime.gdshader" id="11_ajpt7"]
+[ext_resource type="Shader" uid="uid://c1ga6qiig4bpe" path="res://Shaders/LowTime.gdshader" id="11_ajpt7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_53aqy"]
 atlas = ExtResource("9_05r3a")

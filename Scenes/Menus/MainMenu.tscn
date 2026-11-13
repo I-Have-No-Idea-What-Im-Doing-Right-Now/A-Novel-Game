@@ -1,14 +1,21 @@
 [gd_scene format=3 uid="uid://bsf0s2fljuh4u"]
 
 [ext_resource type="Script" uid="uid://bmlnkncq2lor0" path="res://UiActions.gd" id="1_tfrft"]
-[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://CRTEffects.gdshader" id="2_tfrft"]
+[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="2_tfrft"]
 [ext_resource type="FontFile" uid="uid://pdyktheqod6h" path="res://UI/Fonts/Redaction35/Redaction35-Regular.ttf" id="3_mc63j"]
 [ext_resource type="Theme" uid="uid://bhqcg2f5qfviu" path="res://UI/Themes/ButtonTheme.tres" id="4_q15nq"]
+[ext_resource type="Shader" uid="uid://bg1rv4sc4u85r" path="res://Shaders/Fadein.gdshader" id="5_uv623"]
+[ext_resource type="Script" uid="uid://buyp0rjvxd6va" path="res://Scenes/Menus/Fadein.gd" id="6_mc63j"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iwfq2"]
 shader = ExtResource("2_tfrft")
 shader_parameter/DistortionCoeff = 0.05
 shader_parameter/timeLeft = 1000.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_05r3a"]
+shader = ExtResource("5_uv623")
+shader_parameter/fadeinTime = 0.5
+shader_parameter/startTime = 0.0
 
 [node name="MainMenu" type="Control" unique_id=1266025433]
 layout_mode = 3
@@ -22,7 +29,7 @@ script = ExtResource("1_tfrft")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=355132878]
 layer = -10
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=698637438]
+[node name="CRT Effect" type="ColorRect" parent="CanvasLayer" unique_id=698637438]
 material = SubResource("ShaderMaterial_iwfq2")
 anchors_preset = 15
 anchor_right = 1.0
@@ -80,6 +87,18 @@ theme_override_font_sizes/font_size = 120
 text = "A NOVEL GAME"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Fade In" type="ColorRect" parent="." unique_id=1764182814]
+material = SubResource("ShaderMaterial_05r3a")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("6_mc63j")
 
 [connection signal="pressed" from="VBoxContainer/Levels" to="." method="_on_levels_pressed"]
 [connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
