@@ -102,7 +102,6 @@ gridPos = Vector2i(9, 0)
 [node name="Player" type="Node2D" parent="." unique_id=1285426224 node_paths=PackedStringArray("sprite")]
 script = ExtResource("4_t88pq")
 sprite = NodePath("AnimatedSprite2D")
-levelToUnlock = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1605632847]
 texture_filter = 1
