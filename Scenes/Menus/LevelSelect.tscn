@@ -10,6 +10,41 @@ shader = ExtResource("2_ly1v0")
 shader_parameter/DistortionCoeff = 0.05
 shader_parameter/timeLeft = 1000.0
 
+[sub_resource type="Animation" id="Animation_tfrft"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeInAnim/Black:color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.075, 0, 0.075, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_uv623"]
+resource_name = "fadein"
+length = 0.15
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeInAnim/Black:color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.07497146, -0.08662343, 0, -0.017985046, 0.5700979, 0, 0),
+"times": PackedFloat32Array(0, 0.15)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_to7mc"]
+_data = {
+&"RESET": SubResource("Animation_tfrft"),
+&"fadein": SubResource("Animation_uv623")
+}
+
 [node name="LevelSelect" type="Control" unique_id=204730399]
 layout_mode = 3
 anchors_preset = 15
@@ -263,5 +298,18 @@ theme_override_font_sizes/font_size = 60
 text = "Back"
 icon_alignment = 1
 expand_icon = true
+
+[node name="FadeInAnim" type="AnimationPlayer" parent="." unique_id=407262588]
+libraries/ = SubResource("AnimationLibrary_to7mc")
+autoplay = &"fadein"
+
+[node name="Black" type="ColorRect" parent="FadeInAnim" unique_id=454791340]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="LevelSelectBack" to="." method="_on_level_select_back_pressed"]
