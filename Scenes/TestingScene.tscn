@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o5ss2jnrlwyy"]
 
-[ext_resource type="Script" uid="uid://eh7yio2qwugl" path="res://Scripts/MaxFPS.gd" id="1_wbfu4"]
+[ext_resource type="Script" uid="uid://bawdy0bxdrlfy" path="res://Scenes/LevelInit.gd" id="1_05r3a"]
 [ext_resource type="Script" uid="uid://bh4qv5ii7hdbd" path="res://CameraPan.gd" id="2_3mrqo"]
 [ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://Scripts/LevelControler.gd" id="2_u44n3"]
 [ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://Scenes/Level Parts/Shelves/1_1Shelf.tscn" id="3_sb48q"]
@@ -60,7 +60,7 @@ shader = ExtResource("11_ajpt7")
 shader_parameter/timeLeft = 1000.0
 
 [node name="SceneRootNode2D" type="Node2D" unique_id=1834893320]
-script = ExtResource("1_wbfu4")
+script = ExtResource("1_05r3a")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=448465448 node_paths=PackedStringArray("player")]
 position = Vector2(960, 540)
