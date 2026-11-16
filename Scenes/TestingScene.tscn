@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://blywkqubb2mdr" path="res://Sprites/Player.png" id="9_05r3a"]
 [ext_resource type="Script" uid="uid://dsxy7s44fda0n" path="res://Scripts/TimerControler.gd" id="10_0cmuq"]
 [ext_resource type="Shader" uid="uid://c1ga6qiig4bpe" path="res://Shaders/LowTime.gdshader" id="11_ajpt7"]
+[ext_resource type="Texture2D" uid="uid://daauwva43juoy" path="res://Sprites/Level Top Bounds.png" id="14_53aqy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_53aqy"]
 atlas = ExtResource("9_05r3a")
@@ -72,14 +73,14 @@ player = NodePath("../Player")
 script = ExtResource("2_u44n3")
 
 [node name="FinishTile" parent="Level" unique_id=894600562 instance=ExtResource("4_imgje")]
-position = Vector2(700, 300)
-gridPos = Vector2i(7, 3)
+position = Vector2(100, 500)
+gridPos = Vector2i(1, 5)
 
 [node name="TShelf" parent="Level" unique_id=1295342012 instance=ExtResource("3_t88pq")]
-position = Vector2(400, 200)
+position = Vector2(200, 300)
 rotation = 4.712389
 offsets = Array[Vector2i]([Vector2i(0, -1), Vector2i(0, -2), Vector2i(1, -1)])
-gridPos = Vector2i(4, 2)
+gridPos = Vector2i(2, 3)
 
 [node name="Sprite2D" parent="Level/TShelf" index="0" unique_id=551688726]
 position = Vector2(-100, 0)
@@ -88,8 +89,8 @@ position = Vector2(-100, 0)
 position = Vector2(-100, 0)
 
 [node name="1_1Shelf" parent="Level" unique_id=1247912650 instance=ExtResource("3_sb48q")]
-position = Vector2(200, 200)
-gridPos = Vector2i(2, 2)
+position = Vector2(100, 300)
+gridPos = Vector2i(1, 3)
 
 [node name="1_1Shelf2" parent="Level" unique_id=94801179 instance=ExtResource("3_sb48q")]
 position = Vector2(0, 300)
@@ -142,5 +143,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.70498407, 0, 0.13417605, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1159111371]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-1000, -100)
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("14_53aqy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 9.223372e+18, 16)
 
 [editable path="Level/TShelf"]
