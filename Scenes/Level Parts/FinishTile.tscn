@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bkctgnjfjyqiw"]
+
+[ext_resource type="Script" uid="uid://pfo4kqo4t0u2" path="res://Scripts/FinishTile.gd" id="1_lx4ke"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_38or4"]
+
+[node name="FinishTile" type="Node2D" unique_id=894600562]
+script = ExtResource("1_lx4ke")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1374915782]
+scale = Vector2(100, 100)
+texture = SubResource("PlaceholderTexture2D_38or4")
+centered = false

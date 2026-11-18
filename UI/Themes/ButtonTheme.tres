@@ -1,0 +1,39 @@
+[gd_resource type="Theme" format=3 uid="uid://bhqcg2f5qfviu"]
+
+[ext_resource type="FontFile" uid="uid://pdyktheqod6h" path="res://UI/Fonts/Redaction35/Redaction35-Regular.ttf" id="1_7g171"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eiy7p"]
+bg_color = Color(0.44705883, 0.6313726, 0.7019608, 0.41568628)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qoqlk"]
+bg_color = Color(0.2046156, 0.4735431, 0.5216856, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iwfq2"]
+bg_color = Color(0.40552297, 0.63697505, 0.73907423, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7r1g0"]
+bg_color = Color(0.088933624, 0.3374166, 0.46379316, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[resource]
+default_font = ExtResource("1_7g171")
+default_font_size = 80
+Button/styles/disabled = SubResource("StyleBoxFlat_eiy7p")
+Button/styles/hover = SubResource("StyleBoxFlat_qoqlk")
+Button/styles/normal = SubResource("StyleBoxFlat_iwfq2")
+Button/styles/pressed = SubResource("StyleBoxFlat_7r1g0")

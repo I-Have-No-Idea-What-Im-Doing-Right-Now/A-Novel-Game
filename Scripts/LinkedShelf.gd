@@ -19,9 +19,8 @@ class_name LinkedShelf
 			child.position = siblingOffset * LevelInfo.TILE_SIZE
 
 func _ready() -> void:
-	if Engine.is_editor_hint(): return
 	super()
-	
+	if Engine.is_editor_hint(): return
 	# Register cells in level for all offsets
 	for offset in offsets:
 		LevelInfo.set_level_cell(self, gridPos.x + offset.x, gridPos.y + offset.y)

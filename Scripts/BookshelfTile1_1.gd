@@ -1,3 +1,4 @@
+@tool
 extends BookshelfTile
 class_name BookshelfTile1_1
 
