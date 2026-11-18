@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bbodoapy07xm4" path="res://Sprites/Floor.png" id="3_gvi8k"]
 [ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://Scenes/Level Parts/Shelves/1_1Shelf.tscn" id="3_sb48q"]
 [ext_resource type="PackedScene" uid="uid://ce4jp7cyrukia" path="res://Scenes/Level Parts/Shelves/T_Shelf.tscn" id="3_t88pq"]
-[ext_resource type="Script" uid="uid://qyawpl48urkb" path="res://Scripts/LevelEnvironment.gd" id="3_vymqe"]
+[ext_resource type="Script" uid="uid://qyawpl48urkb" path="res://Scripts/LevelBounds.gd" id="3_vymqe"]
 [ext_resource type="PackedScene" uid="uid://bkctgnjfjyqiw" path="res://Scenes/Level Parts/FinishTile.tscn" id="4_imgje"]
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="4_sb48q"]
 [ext_resource type="Script" uid="uid://be5u8unvuxf5" path="res://Scripts/PlayerControler.gd" id="4_t88pq"]
@@ -62,9 +62,9 @@ shader_parameter/timeLeft = 1000.0
 shader = ExtResource("11_ajpt7")
 shader_parameter/timeLeft = 1000.0
 
-[node name="SceneRootNode2D" type="Node2D" unique_id=1834893320 node_paths=PackedStringArray("levelEnv")]
+[node name="SceneRootNode2D" type="Node2D" unique_id=1834893320 node_paths=PackedStringArray("levelBounds")]
 script = ExtResource("1_05r3a")
-levelEnv = NodePath("Level Environment")
+levelBounds = NodePath("Level Bounds")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=448465448 node_paths=PackedStringArray("player")]
 position = Vector2(960, 540)
@@ -72,12 +72,12 @@ editor_draw_limits = true
 script = ExtResource("2_3mrqo")
 player = NodePath("../Player")
 
-[node name="Level Environment" type="Node2D" parent="." unique_id=1219967759 node_paths=PackedStringArray("floor", "upperWall")]
+[node name="Level Bounds" type="Node2D" parent="." unique_id=1219967759 node_paths=PackedStringArray("floor", "upperWall")]
 script = ExtResource("3_vymqe")
 floor = NodePath("Floor")
 upperWall = NodePath("Top Wall")
 
-[node name="Top Wall" type="Sprite2D" parent="Level Environment" unique_id=1159111371]
+[node name="Top Wall" type="Sprite2D" parent="Level Bounds" unique_id=1159111371]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(0, -100)
@@ -87,7 +87,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
 
-[node name="Floor" type="Sprite2D" parent="Level Environment" unique_id=688736187]
+[node name="Floor" type="Sprite2D" parent="Level Bounds" unique_id=688736187]
 texture_filter = 1
 texture_repeat = 2
 scale = Vector2(6.25, 6.25)
