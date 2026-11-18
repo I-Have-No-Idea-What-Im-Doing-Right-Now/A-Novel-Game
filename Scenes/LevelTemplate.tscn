@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://tc6jaexxhudg"]
 
 [ext_resource type="Script" uid="uid://bh4qv5ii7hdbd" path="res://CameraPan.gd" id="1_vqdey"]
+[ext_resource type="Script" uid="uid://bawdy0bxdrlfy" path="res://Scripts/LevelInit.gd" id="1_ypn2w"]
 [ext_resource type="Script" uid="uid://qyawpl48urkb" path="res://Scripts/LevelBounds.gd" id="2_ypn2w"]
 [ext_resource type="Texture2D" uid="uid://daauwva43juoy" path="res://Sprites/Level Top Bounds.png" id="3_0hi5t"]
 [ext_resource type="Texture2D" uid="uid://bbodoapy07xm4" path="res://Sprites/Floor.png" id="4_oa4hg"]
@@ -58,13 +59,14 @@ shader_parameter/timeLeft = 1000.0
 shader = ExtResource("12_rpcu0")
 shader_parameter/timeLeft = 1000.0
 
-[node name="LevelTemplate" type="Node2D" unique_id=1681965894]
+[node name="LevelTemplate" type="Node2D" unique_id=1681965894 node_paths=PackedStringArray("levelBounds")]
+script = ExtResource("1_ypn2w")
+levelBounds = NodePath("Level Bounds")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=289214406 node_paths=PackedStringArray("player")]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=289214406]
 position = Vector2(960, 540)
 editor_draw_limits = true
 script = ExtResource("1_vqdey")
-player = NodePath("")
 
 [node name="Level Bounds" type="Node2D" parent="." unique_id=1956937755 node_paths=PackedStringArray("floor", "upperWall")]
 script = ExtResource("2_ypn2w")
