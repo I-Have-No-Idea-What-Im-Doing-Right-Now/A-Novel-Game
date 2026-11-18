@@ -63,10 +63,11 @@ shader_parameter/timeLeft = 1000.0
 script = ExtResource("1_ypn2w")
 levelBounds = NodePath("Level Bounds")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=289214406]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=289214406 node_paths=PackedStringArray("player")]
 position = Vector2(960, 540)
 editor_draw_limits = true
 script = ExtResource("1_vqdey")
+player = NodePath("../Player")
 
 [node name="Level Bounds" type="Node2D" parent="." unique_id=1956937755 node_paths=PackedStringArray("floor", "upperWall")]
 script = ExtResource("2_ypn2w")
