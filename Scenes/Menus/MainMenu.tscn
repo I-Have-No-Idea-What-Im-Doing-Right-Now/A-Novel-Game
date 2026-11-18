@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://bsf0s2fljuh4u"]
+
+[ext_resource type="Script" uid="uid://bmlnkncq2lor0" path="res://UiActions.gd" id="1_tfrft"]
+[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="2_tfrft"]
+[ext_resource type="FontFile" uid="uid://pdyktheqod6h" path="res://UI/Fonts/Redaction35/Redaction35-Regular.ttf" id="3_mc63j"]
+[ext_resource type="Theme" uid="uid://bhqcg2f5qfviu" path="res://UI/Themes/ButtonTheme.tres" id="4_q15nq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iwfq2"]
+shader = ExtResource("2_tfrft")
+shader_parameter/DistortionCoeff = 0.05
+shader_parameter/timeLeft = 1000.0
+
+[sub_resource type="Animation" id="Animation_tfrft"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeInAnim/Black:color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.075, 0, 0.075, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_uv623"]
+resource_name = "fadein"
+length = 0.15
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeInAnim/Black:color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.07497146, -0.08662343, 0, -0.017985046, 0.5700979, 0, 0),
+"times": PackedFloat32Array(0, 0.15)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mc63j"]
+_data = {
+&"RESET": SubResource("Animation_tfrft"),
+&"fadein": SubResource("Animation_uv623")
+}
+
+[node name="MainMenu" type="Control" unique_id=1266025433]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tfrft")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=355132878]
+layer = -10
+
+[node name="CRT Effect" type="ColorRect" parent="CanvasLayer" unique_id=698637438]
+material = SubResource("ShaderMaterial_iwfq2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=714290178]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.185
+anchor_right = 0.7
+anchor_bottom = 1.0
+grow_horizontal = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Levels" type="Button" parent="VBoxContainer" unique_id=757908659]
+custom_minimum_size = Vector2(648, 150)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_q15nq")
+text = "Levels"
+
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=1860516525]
+custom_minimum_size = Vector2(0, 150)
+custom_maximum_size = Vector2(-1, 150)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_q15nq")
+text = "Options"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=445001949]
+custom_minimum_size = Vector2(0, 150)
+custom_maximum_size = Vector2(-1, 150)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_q15nq")
+text = "Quit"
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=644352794]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.185
+offset_right = 0.5300293
+offset_bottom = 0.19999695
+
+[node name="Title" type="Label" parent="CenterContainer" unique_id=1324186851]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_mc63j")
+theme_override_font_sizes/font_size = 120
+text = "A NOVEL GAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FadeInAnim" type="AnimationPlayer" parent="." unique_id=1899029179]
+libraries/ = SubResource("AnimationLibrary_mc63j")
+autoplay = &"fadein"
+
+[node name="Black" type="ColorRect" parent="FadeInAnim" unique_id=557775449]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="VBoxContainer/Levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

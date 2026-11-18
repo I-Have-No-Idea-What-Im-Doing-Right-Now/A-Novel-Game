@@ -43,9 +43,11 @@ func process_animation(delta: float) -> void:
 	position = animStartPos.lerp(animTargetPos, _animProgress**2 * (6*_animProgress**3 - 15*_animProgress**2 + 10*_animProgress))
 
 func _ready() -> void:
+	if Engine.is_editor_hint(): return
 	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
 	position = LevelInfo.get_cell_world_position(gridPos.x, gridPos.y)
 	animTargetPos = position
 
 func _process(delta: float) -> void:
+	if Engine.is_editor_hint(): return
 	process_animation(delta)
