@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://o5ss2jnrlwyy"]
 
 [ext_resource type="Script" uid="uid://bawdy0bxdrlfy" path="res://Scripts/LevelInit.gd" id="1_05r3a"]
-[ext_resource type="Script" uid="uid://bh4qv5ii7hdbd" path="res://CameraPan.gd" id="2_3mrqo"]
 [ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://Scripts/LevelControler.gd" id="2_u44n3"]
 [ext_resource type="Texture2D" uid="uid://bbodoapy07xm4" path="res://Sprites/Floor.png" id="3_gvi8k"]
 [ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://Scenes/Level Parts/Shelves/1_1Shelf.tscn" id="3_sb48q"]
@@ -65,12 +64,6 @@ shader_parameter/timeLeft = 1000.0
 [node name="SceneRootNode2D" type="Node2D" unique_id=1834893320 node_paths=PackedStringArray("levelBounds")]
 script = ExtResource("1_05r3a")
 levelBounds = NodePath("Level Bounds")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=448465448 node_paths=PackedStringArray("player")]
-position = Vector2(960, 540)
-editor_draw_limits = true
-script = ExtResource("2_3mrqo")
-player = NodePath("../Player")
 
 [node name="Level Bounds" type="Node2D" parent="." unique_id=1219967759 node_paths=PackedStringArray("floor", "upperWall")]
 script = ExtResource("3_vymqe")
@@ -141,6 +134,13 @@ scale = Vector2(6.25, 6.25)
 sprite_frames = SubResource("SpriteFrames_38or4")
 frame_progress = 0.20088103
 centered = false
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=448465448]
+position = Vector2(960, 540)
+offset = Vector2(-910, -490)
+position_smoothing_enabled = true
+position_smoothing_speed = 1.5
+editor_draw_limits = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1945500207]
 
