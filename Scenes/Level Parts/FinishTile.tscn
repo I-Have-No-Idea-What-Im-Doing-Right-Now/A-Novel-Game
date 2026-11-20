@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bkctgnjfjyqiw"]
 
 [ext_resource type="Script" uid="uid://pfo4kqo4t0u2" path="res://Scripts/FinishTile.gd" id="1_lx4ke"]
-[ext_resource type="Texture2D" uid="uid://cofqpfv5slk5l" path="res://Sprites/Win Tile.png" id="2_bmfaj"]
+[ext_resource type="Texture2D" uid="uid://cofqpfv5slk5l" path="res://Sprites/Level Tiles/Win Tile.png" id="2_bmfaj"]
 
 [node name="FinishTile" type="Node2D" unique_id=894600562]
 script = ExtResource("1_lx4ke")

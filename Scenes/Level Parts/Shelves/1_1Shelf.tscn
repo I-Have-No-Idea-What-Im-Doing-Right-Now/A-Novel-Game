@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cxymhsbwaiewt"]
 
 [ext_resource type="Script" uid="uid://b1o3mogk7u6mi" path="res://Scripts/BookshelfTile1_1.gd" id="1_rxf4x"]
-[ext_resource type="Texture2D" uid="uid://delwwj7nesqq6" path="res://Sprites/Shelf1_1.png" id="1_wuna8"]
+[ext_resource type="Texture2D" uid="uid://delwwj7nesqq6" path="res://Sprites/Level Tiles/Shelf1_1.png" id="1_wuna8"]
 
 [node name="1_1Shelf" type="Sprite2D" unique_id=1247912650]
 texture_filter = 1

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c84016n1cvoro"]
 
 [ext_resource type="Script" uid="uid://b1g5ro1t2q62t" path="res://Scripts/Wall.gd" id="1_2p0br"]
-[ext_resource type="Texture2D" uid="uid://cro6w2awrhw6y" path="res://Sprites/Rock Wall.png" id="1_o0cj7"]
+[ext_resource type="Texture2D" uid="uid://cro6w2awrhw6y" path="res://Sprites/Level Tiles/Rock Wall.png" id="1_o0cj7"]
 
 [node name="Wall" type="Sprite2D" unique_id=1767437321]
 texture_filter = 1
