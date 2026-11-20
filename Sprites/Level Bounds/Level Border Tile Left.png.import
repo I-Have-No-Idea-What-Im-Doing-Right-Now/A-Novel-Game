@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daauwva43juoy"
-path="res://.godot/imported/Level Top Bounds.png-7a817109a6076c8b09f8da0589423357.ctex"
+uid="uid://u3ovoais41m1"
+path="res://.godot/imported/Level Border Tile Left.png-53829a428a1a70b3d4887515bd24f995.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Level Top Bounds.png"
-dest_files=["res://.godot/imported/Level Top Bounds.png-7a817109a6076c8b09f8da0589423357.ctex"]
+source_file="res://Sprites/Level Bounds/Level Border Tile Left.png"
+dest_files=["res://.godot/imported/Level Border Tile Left.png-53829a428a1a70b3d4887515bd24f995.ctex"]
 
 [params]
 
