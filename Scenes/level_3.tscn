@@ -77,6 +77,7 @@ position = Vector2(950, 500)
 editor_draw_limits = true
 
 [node name="Level Bounds" type="Node2D" parent="." unique_id=803315807 node_paths=PackedStringArray("floor", "topWall", "topRightCorner", "leftWall", "bottomLeftCorner", "rightWall", "bottomRightCorner", "bottomWall")]
+visible = false
 texture_filter = 1
 script = ExtResource("2_hed5s")
 floor = NodePath("Floor")
@@ -236,6 +237,16 @@ gridPos = Vector2i(1, 1)
 position = Vector2(100, 0)
 gridPos = Vector2i(1, 0)
 
+[node name="Wall19" parent="Level" unique_id=1612162507 instance=ExtResource("14_mtnpm")]
+position = Vector2(0, 200)
+gridPos = Vector2i(0, 2)
+
+[node name="Wall40" parent="Level" unique_id=771938366 instance=ExtResource("14_mtnpm")]
+position = Vector2(0, 100)
+gridPos = Vector2i(0, 1)
+
+[node name="Wall41" parent="Level" unique_id=1493348067 instance=ExtResource("14_mtnpm")]
+
 [node name="Wall35" parent="Level" unique_id=1501031221 instance=ExtResource("14_mtnpm")]
 position = Vector2(100, 700)
 gridPos = Vector2i(1, 7)
@@ -247,6 +258,18 @@ gridPos = Vector2i(1, 8)
 [node name="Wall37" parent="Level" unique_id=2073761527 instance=ExtResource("14_mtnpm")]
 position = Vector2(100, 900)
 gridPos = Vector2i(1, 9)
+
+[node name="Wall42" parent="Level" unique_id=1279933363 instance=ExtResource("14_mtnpm")]
+position = Vector2(0, 700)
+gridPos = Vector2i(0, 7)
+
+[node name="Wall43" parent="Level" unique_id=788811143 instance=ExtResource("14_mtnpm")]
+position = Vector2(0, 800)
+gridPos = Vector2i(0, 8)
+
+[node name="Wall44" parent="Level" unique_id=394369500 instance=ExtResource("14_mtnpm")]
+position = Vector2(0, 900)
+gridPos = Vector2i(0, 9)
 
 [node name="Wall23" parent="Level" unique_id=53618506 instance=ExtResource("14_mtnpm")]
 position = Vector2(800, 900)
