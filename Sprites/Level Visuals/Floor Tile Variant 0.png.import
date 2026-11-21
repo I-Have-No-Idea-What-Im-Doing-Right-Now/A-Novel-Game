@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbodoapy07xm4"
-path="res://.godot/imported/Floor.png-69d5e2126876afd6fe60749b2893c421.ctex"
+uid="uid://ddvceb3pbq2uu"
+path="res://.godot/imported/Floor Tile Variant 0.png-134cdd52041464cc508f151ddc958ce8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Level Visuals/Floor.png"
-dest_files=["res://.godot/imported/Floor.png-69d5e2126876afd6fe60749b2893c421.ctex"]
+source_file="res://Sprites/Level Visuals/Floor Tile Variant 0.png"
+dest_files=["res://.godot/imported/Floor Tile Variant 0.png-134cdd52041464cc508f151ddc958ce8.ctex"]
 
 [params]
 
