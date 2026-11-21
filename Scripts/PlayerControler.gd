@@ -17,6 +17,16 @@ var targetPos: Vector2
 
 var timeSinceInput: float = 0
 
+const stepSfx: Array[AudioStream] = [
+	preload("res://Sounds/SFX/Footstep0.wav"),
+	preload("res://Sounds/SFX/Footstep1.wav"),
+	preload("res://Sounds/SFX/Footstep2.wav"),
+	preload("res://Sounds/SFX/Footstep3.wav"),
+	preload("res://Sounds/SFX/Footstep4.wav"),
+	]
+
+const winSfx: AudioStream = preload("res://Sounds/SFX/Win.wav")
+
 func start_animation(nextPosition: Vector2) -> bool:
 	if nextPosition == targetPos:
 		return false
@@ -68,6 +78,8 @@ func process_input(delta: float) -> void:
 		move(Vector2.RIGHT)
 
 func move(direction: Vector2):
+	var fx: AudioStream = stepSfx.pick_random()
+	
 	var newGridPos = gridPos + Vector2i(direction.normalized())
 	if (not LevelInfo.cell_is_in_bounds(newGridPos.x, newGridPos.y)): return
 	
@@ -78,6 +90,7 @@ func move(direction: Vector2):
 		var levels = PlayerSave.data.get("levels_unlocked")
 		if levels is Array:
 			if not levels.has(levelToUnlock): levels.append(levelToUnlock)
+		PersistentSound.play_sfx(winSfx)
 		get_tree().change_scene_to_file("res://Scenes/Menus/LevelSelect.tscn")
 		return
 	
@@ -85,6 +98,12 @@ func move(direction: Vector2):
 	gridPos = newGridPos
 	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
 	start_animation(LevelInfo.get_cell_world_position(gridPos.x, gridPos.y))
+	var audioPlayer := AudioStreamPlayer.new()
+	audioPlayer.stream = fx
+	audioPlayer.finished.connect(audioPlayer.queue_free)
+	audioPlayer.volume_linear = 0.3
+	add_child(audioPlayer)
+	audioPlayer.play()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
