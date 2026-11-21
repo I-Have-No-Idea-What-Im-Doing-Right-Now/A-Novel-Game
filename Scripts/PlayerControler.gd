@@ -101,7 +101,7 @@ func move(direction: Vector2):
 	var audioPlayer := AudioStreamPlayer.new()
 	audioPlayer.stream = fx
 	audioPlayer.finished.connect(audioPlayer.queue_free)
-	audioPlayer.volume_linear = 0.3
+	audioPlayer.volume_linear = 0.1
 	add_child(audioPlayer)
 	audioPlayer.play()
 
