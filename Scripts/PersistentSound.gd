@@ -1,9 +1,9 @@
 extends Node
 
-func play_sfx(stream: AudioStream, volume_linear: float = 1.0, pitch_scale: float = 1.0) -> void:
+func play_sfx(stream: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0) -> void:
 	var player := AudioStreamPlayer.new()
 	player.stream = stream
-	player.volume_linear = volume_linear
+	player.volume_db = volume_db
 	player.pitch_scale = pitch_scale
 	
 	add_child(player)

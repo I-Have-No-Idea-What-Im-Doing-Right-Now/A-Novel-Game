@@ -6,7 +6,7 @@ func shift_all(direction: Vector2) -> void:
 	# Play shift sound effect
 	var player := AudioStreamPlayer.new()
 	player.stream = shiftSfx
-	player.volume_linear = 0.06
+	player.volume_db = -15
 	player.pitch_scale = randf_range(0.8, 1.2) # Randomize pitch a little
 	player.finished.connect(player.queue_free)
 	add_child(player)
