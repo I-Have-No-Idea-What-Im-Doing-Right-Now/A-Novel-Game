@@ -1,10 +1,20 @@
 extends Node2D
 
+const shiftSfx: AudioStream = preload("res://Sounds/SFX/Shift.wav")
+
 func shift_all(direction: Vector2) -> void:
+	# Play shift sound effect
+	var player := AudioStreamPlayer.new()
+	player.stream = shiftSfx
+	player.volume_linear = 0.06
+	player.pitch_scale = randf_range(0.8, 1.2) # Randomize pitch a little
+	player.finished.connect(player.queue_free)
+	add_child(player)
+	player.play()
+	
 	# If we loop over LevelInfo.level, we will encounter the
 	# same block twice if it moves to a farther position in the array.
 	# Copy the array to avoid this
-	
 	var levelCopy = LevelInfo.level.duplicate()
 	
 	if direction == Vector2.UP:
