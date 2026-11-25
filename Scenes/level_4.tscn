@@ -77,7 +77,6 @@ position = Vector2(950, 500)
 editor_draw_limits = true
 
 [node name="Level Bounds" type="Node2D" parent="." unique_id=803315807 node_paths=PackedStringArray("floor", "topWall", "topRightCorner", "leftWall", "bottomLeftCorner", "rightWall", "bottomRightCorner", "bottomWall")]
-visible = false
 texture_filter = 1
 script = ExtResource("2_6xecf")
 floor = NodePath("Floor")
@@ -334,7 +333,6 @@ sprite_frames = SubResource("SpriteFrames_g4yxy")
 centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2022541961]
-visible = false
 
 [node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash")]
 anchors_preset = -1

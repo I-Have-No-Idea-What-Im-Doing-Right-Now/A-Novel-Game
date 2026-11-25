@@ -354,7 +354,6 @@ sprite_frames = SubResource("SpriteFrames_g4yxy")
 centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2022541961]
-visible = false
 
 [node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash")]
 anchors_preset = -1
