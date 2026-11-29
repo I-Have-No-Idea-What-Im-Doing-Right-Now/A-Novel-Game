@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://br5o5a10blrt"]
 
 [ext_resource type="Theme" uid="uid://bhqcg2f5qfviu" path="res://UI/Themes/ButtonTheme.tres" id="1_4o7q4"]
-[ext_resource type="Script" uid="uid://bmlnkncq2lor0" path="res://UiActions.gd" id="1_tf1g1"]
+[ext_resource type="Script" uid="uid://bmlnkncq2lor0" path="res://Scripts/UiActions.gd" id="1_tf1g1"]
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="2_ly1v0"]
 [ext_resource type="Script" uid="uid://bms83jivhe7y" path="res://Scripts/LevelSelectButton.gd" id="4_to7mc"]
 
@@ -185,6 +185,7 @@ script = ExtResource("4_to7mc")
 level = 10
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1502652347]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 6
 theme_override_constants/separation = 50
@@ -236,6 +237,7 @@ script = ExtResource("4_to7mc")
 level = 15
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=14123496]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 6
 theme_override_constants/separation = 50
