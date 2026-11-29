@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://bhqcg2f5qfviu" path="res://UI/Themes/ButtonTheme.tres" id="1_4o7q4"]
 [ext_resource type="Script" uid="uid://bmlnkncq2lor0" path="res://UiActions.gd" id="1_tf1g1"]
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="2_ly1v0"]
-[ext_resource type="Script" uid="uid://bms83jivhe7y" path="res://Scenes/Menus/LevelSelectButton.gd" id="4_to7mc"]
+[ext_resource type="Script" uid="uid://bms83jivhe7y" path="res://Scripts/LevelSelectButton.gd" id="4_to7mc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_to7mc"]
 shader = ExtResource("2_ly1v0")
