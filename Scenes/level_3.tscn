@@ -2,15 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bawdy0bxdrlfy" path="res://Scripts/LevelInit.gd" id="1_8jhox"]
 [ext_resource type="Script" uid="uid://qyawpl48urkb" path="res://Scripts/LevelBounds.gd" id="2_hed5s"]
-[ext_resource type="Texture2D" uid="uid://2mujk7lrcp4c" path="res://Sprites/Level Bounds/Level Border Tile Top.png" id="3_yykrm"]
-[ext_resource type="Texture2D" uid="uid://bbodoapy07xm4" path="res://Sprites/Floor.png" id="4_2awvy"]
-[ext_resource type="Texture2D" uid="uid://5yxdohep16hf" path="res://Sprites/Level Bounds/Level Border Tile Top Left.png" id="5_nrv0r"]
-[ext_resource type="Texture2D" uid="uid://nfakbth5kjrs" path="res://Sprites/Level Bounds/Level Border Tile Top Right.png" id="6_gmj2a"]
-[ext_resource type="Texture2D" uid="uid://u3ovoais41m1" path="res://Sprites/Level Bounds/Level Border Tile Left.png" id="7_n8e0l"]
-[ext_resource type="Texture2D" uid="uid://daggp8a3w0g30" path="res://Sprites/Level Bounds/Level Border Tile Bottom Left.png" id="8_3oi3s"]
-[ext_resource type="Texture2D" uid="uid://cdkkyi6i3x6d1" path="res://Sprites/Level Bounds/Level Border Tile Right.png" id="9_rybab"]
-[ext_resource type="Texture2D" uid="uid://ysx1o0pofeph" path="res://Sprites/Level Bounds/Level Border Tile Bottom Right.png" id="10_g6bfm"]
-[ext_resource type="Texture2D" uid="uid://n27u8clieuyr" path="res://Sprites/Level Bounds/Level Border Tile Bottom.png" id="11_ds67j"]
+[ext_resource type="Texture2D" uid="uid://2mujk7lrcp4c" path="res://Sprites/Level Visuals/Level Border Tile Top.png" id="3_yykrm"]
+[ext_resource type="Texture2D" uid="uid://5yxdohep16hf" path="res://Sprites/Level Visuals/Level Border Tile Top Left.png" id="5_nrv0r"]
+[ext_resource type="Texture2D" uid="uid://nfakbth5kjrs" path="res://Sprites/Level Visuals/Level Border Tile Top Right.png" id="6_gmj2a"]
+[ext_resource type="Texture2D" uid="uid://u3ovoais41m1" path="res://Sprites/Level Visuals/Level Border Tile Left.png" id="7_n8e0l"]
+[ext_resource type="Texture2D" uid="uid://daggp8a3w0g30" path="res://Sprites/Level Visuals/Level Border Tile Bottom Left.png" id="8_3oi3s"]
+[ext_resource type="Texture2D" uid="uid://cdkkyi6i3x6d1" path="res://Sprites/Level Visuals/Level Border Tile Right.png" id="9_rybab"]
+[ext_resource type="Texture2D" uid="uid://ysx1o0pofeph" path="res://Sprites/Level Visuals/Level Border Tile Bottom Right.png" id="10_g6bfm"]
+[ext_resource type="Texture2D" uid="uid://n27u8clieuyr" path="res://Sprites/Level Visuals/Level Border Tile Bottom.png" id="11_ds67j"]
 [ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://Scripts/LevelControler.gd" id="12_tt48c"]
 [ext_resource type="PackedScene" uid="uid://cjs0wlj6mcvvg" path="res://Scenes/Level Parts/Shelves/I_Shelf.tscn" id="13_3sjjq"]
 [ext_resource type="PackedScene" uid="uid://c84016n1cvoro" path="res://Scenes/Level Parts/Wall.tscn" id="14_mtnpm"]
@@ -76,10 +75,9 @@ levelSize = Vector2i(18, 10)
 position = Vector2(950, 500)
 editor_draw_limits = true
 
-[node name="Level Bounds" type="Node2D" parent="." unique_id=803315807 node_paths=PackedStringArray("floor", "topWall", "topRightCorner", "leftWall", "bottomLeftCorner", "rightWall", "bottomRightCorner", "bottomWall")]
+[node name="Level Bounds" type="Node2D" parent="." unique_id=931960874 node_paths=PackedStringArray("topWall", "topRightCorner", "leftWall", "bottomLeftCorner", "rightWall", "bottomRightCorner", "bottomWall")]
 texture_filter = 1
 script = ExtResource("2_hed5s")
-floor = NodePath("Floor")
 topWall = NodePath("Top Wall")
 topRightCorner = NodePath("Top Right Corner")
 leftWall = NodePath("Left Wall")
@@ -88,7 +86,7 @@ rightWall = NodePath("Right Wall")
 bottomRightCorner = NodePath("Bottom Right Corner")
 bottomWall = NodePath("Bottom Wall")
 
-[node name="Top Wall" type="Sprite2D" parent="Level Bounds" unique_id=1234294728]
+[node name="Top Wall" type="Sprite2D" parent="Level Bounds" unique_id=531830784]
 texture_repeat = 2
 position = Vector2(0, -100)
 scale = Vector2(6.25, 6.25)
@@ -97,27 +95,19 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
 
-[node name="Floor" type="Sprite2D" parent="Level Bounds" unique_id=1464961046]
-texture_repeat = 2
-scale = Vector2(6.25, 6.25)
-texture = ExtResource("4_2awvy")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 48, 32)
-
-[node name="Top Left Corner" type="Sprite2D" parent="Level Bounds" unique_id=913399884]
+[node name="Top Left Corner" type="Sprite2D" parent="Level Bounds" unique_id=756600314]
 position = Vector2(-100, -100)
 scale = Vector2(6.25, 6.25)
 texture = ExtResource("5_nrv0r")
 centered = false
 
-[node name="Top Right Corner" type="Sprite2D" parent="Level Bounds" unique_id=1868748632]
+[node name="Top Right Corner" type="Sprite2D" parent="Level Bounds" unique_id=528156132]
 position = Vector2(100, -100)
 scale = Vector2(6.25, 6.25)
 texture = ExtResource("6_gmj2a")
 centered = false
 
-[node name="Left Wall" type="Sprite2D" parent="Level Bounds" unique_id=1423132542]
+[node name="Left Wall" type="Sprite2D" parent="Level Bounds" unique_id=1863317058]
 texture_repeat = 2
 position = Vector2(-100, 0)
 scale = Vector2(6.25, 6.25)
@@ -126,13 +116,13 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
 
-[node name="Bottom Left Corner" type="Sprite2D" parent="Level Bounds" unique_id=1835412072]
+[node name="Bottom Left Corner" type="Sprite2D" parent="Level Bounds" unique_id=1626712131]
 position = Vector2(-100, 100)
 scale = Vector2(6.25, 6.25)
 texture = ExtResource("8_3oi3s")
 centered = false
 
-[node name="Right Wall" type="Sprite2D" parent="Level Bounds" unique_id=900761727]
+[node name="Right Wall" type="Sprite2D" parent="Level Bounds" unique_id=1116331964]
 texture_repeat = 2
 position = Vector2(100, 0)
 scale = Vector2(6.25, 6.25)
@@ -141,13 +131,13 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
 
-[node name="Bottom Right Corner" type="Sprite2D" parent="Level Bounds" unique_id=1126180949]
+[node name="Bottom Right Corner" type="Sprite2D" parent="Level Bounds" unique_id=2065878916]
 position = Vector2(100, 100)
 scale = Vector2(6.25, 6.25)
 texture = ExtResource("10_g6bfm")
 centered = false
 
-[node name="Bottom Wall" type="Sprite2D" parent="Level Bounds" unique_id=972321918]
+[node name="Bottom Wall" type="Sprite2D" parent="Level Bounds" unique_id=1577798572]
 texture_repeat = 2
 position = Vector2(0, 100)
 scale = Vector2(6.25, 6.25)
@@ -306,7 +296,7 @@ gridPos = Vector2i(17, 4)
 position = Vector2(0, 400)
 script = ExtResource("16_acpig")
 sprite = NodePath("AnimatedSprite2D")
-levelToUnlock = -1
+levelToUnlock = 4
 gridPos = Vector2i(0, 4)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1468446851]
