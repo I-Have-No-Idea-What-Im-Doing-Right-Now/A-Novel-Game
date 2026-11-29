@@ -1,0 +1,411 @@
+[gd_scene format=3 uid="uid://c0jlsh6b410hw"]
+
+[ext_resource type="Script" uid="uid://bawdy0bxdrlfy" path="res://Scripts/LevelInit.gd" id="1_m8mdp"]
+[ext_resource type="Script" uid="uid://qyawpl48urkb" path="res://Scripts/LevelBounds.gd" id="2_yy304"]
+[ext_resource type="Texture2D" uid="uid://2mujk7lrcp4c" path="res://Sprites/Level Bounds/Level Border Tile Top.png" id="3_ngkjb"]
+[ext_resource type="Texture2D" uid="uid://bbodoapy07xm4" path="res://Sprites/Floor.png" id="4_vt2am"]
+[ext_resource type="Texture2D" uid="uid://5yxdohep16hf" path="res://Sprites/Level Bounds/Level Border Tile Top Left.png" id="5_ds8gx"]
+[ext_resource type="Texture2D" uid="uid://nfakbth5kjrs" path="res://Sprites/Level Bounds/Level Border Tile Top Right.png" id="6_ag2r7"]
+[ext_resource type="Texture2D" uid="uid://u3ovoais41m1" path="res://Sprites/Level Bounds/Level Border Tile Left.png" id="7_owgwu"]
+[ext_resource type="Texture2D" uid="uid://daggp8a3w0g30" path="res://Sprites/Level Bounds/Level Border Tile Bottom Left.png" id="8_ae6wk"]
+[ext_resource type="Texture2D" uid="uid://cdkkyi6i3x6d1" path="res://Sprites/Level Bounds/Level Border Tile Right.png" id="9_uotqv"]
+[ext_resource type="Texture2D" uid="uid://ysx1o0pofeph" path="res://Sprites/Level Bounds/Level Border Tile Bottom Right.png" id="10_4jdpr"]
+[ext_resource type="Texture2D" uid="uid://n27u8clieuyr" path="res://Sprites/Level Bounds/Level Border Tile Bottom.png" id="11_tpnl4"]
+[ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://Scripts/LevelControler.gd" id="12_l3umh"]
+[ext_resource type="PackedScene" uid="uid://c84016n1cvoro" path="res://Scenes/Level Parts/Wall.tscn" id="13_ea0j4"]
+[ext_resource type="PackedScene" uid="uid://cjs0wlj6mcvvg" path="res://Scenes/Level Parts/Shelves/I_Shelf.tscn" id="13_yy304"]
+[ext_resource type="PackedScene" uid="uid://cxymhsbwaiewt" path="res://Scenes/Level Parts/Shelves/1_1Shelf.tscn" id="14_vqggu"]
+[ext_resource type="PackedScene" uid="uid://bkctgnjfjyqiw" path="res://Scenes/Level Parts/FinishTile.tscn" id="15_ui8xp"]
+[ext_resource type="Script" uid="uid://be5u8unvuxf5" path="res://Scripts/PlayerControler.gd" id="16_bn7qb"]
+[ext_resource type="Texture2D" uid="uid://blywkqubb2mdr" path="res://Sprites/Player.png" id="17_038e2"]
+[ext_resource type="FontFile" uid="uid://deoxjy7s4j1ro" path="res://UI/Fonts/Redaction35/Redaction35-Bold.ttf" id="18_pywam"]
+[ext_resource type="Script" uid="uid://dsxy7s44fda0n" path="res://Scripts/TimerControler.gd" id="19_i0cd4"]
+[ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="20_rteer"]
+[ext_resource type="Shader" uid="uid://c1ga6qiig4bpe" path="res://Shaders/LowTime.gdshader" id="21_mb6th"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53aqy"]
+atlas = ExtResource("17_038e2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvi8k"]
+atlas = ExtResource("17_038e2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vymqe"]
+atlas = ExtResource("17_038e2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcn5q"]
+atlas = ExtResource("17_038e2")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4yxy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53aqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvi8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vymqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcn5q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_28vg0"]
+shader = ExtResource("20_rteer")
+shader_parameter/DistortionCoeff = 0.05
+shader_parameter/timeLeft = 1000.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8h5pd"]
+shader = ExtResource("21_mb6th")
+shader_parameter/timeLeft = 1000.0
+
+[node name="LevelTemplate" type="Node2D" unique_id=1681965894 node_paths=PackedStringArray("levelBounds")]
+script = ExtResource("1_m8mdp")
+levelBounds = NodePath("Level Bounds")
+levelSize = Vector2i(18, 10)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=289214406]
+position = Vector2(950, 500)
+editor_draw_limits = true
+
+[node name="Level Bounds" type="Node2D" parent="." unique_id=803315807 node_paths=PackedStringArray("floor", "topWall", "topRightCorner", "leftWall", "bottomLeftCorner", "rightWall", "bottomRightCorner", "bottomWall")]
+visible = false
+texture_filter = 1
+script = ExtResource("2_yy304")
+floor = NodePath("Floor")
+topWall = NodePath("Top Wall")
+topRightCorner = NodePath("Top Right Corner")
+leftWall = NodePath("Left Wall")
+bottomLeftCorner = NodePath("Bottom Left Corner")
+rightWall = NodePath("Right Wall")
+bottomRightCorner = NodePath("Bottom Right Corner")
+bottomWall = NodePath("Bottom Wall")
+
+[node name="Top Wall" type="Sprite2D" parent="Level Bounds" unique_id=1234294728]
+texture_repeat = 2
+position = Vector2(0, -100)
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("3_ngkjb")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Floor" type="Sprite2D" parent="Level Bounds" unique_id=1464961046]
+texture_repeat = 2
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("4_vt2am")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 32)
+
+[node name="Top Left Corner" type="Sprite2D" parent="Level Bounds" unique_id=913399884]
+position = Vector2(-100, -100)
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("5_ds8gx")
+centered = false
+
+[node name="Top Right Corner" type="Sprite2D" parent="Level Bounds" unique_id=1868748632]
+position = Vector2(100, -100)
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("6_ag2r7")
+centered = false
+
+[node name="Left Wall" type="Sprite2D" parent="Level Bounds" unique_id=1423132542]
+texture_repeat = 2
+position = Vector2(-100, 0)
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("7_owgwu")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Bottom Left Corner" type="Sprite2D" parent="Level Bounds" unique_id=1835412072]
+position = Vector2(-100, 100)
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("8_ae6wk")
+centered = false
+
+[node name="Right Wall" type="Sprite2D" parent="Level Bounds" unique_id=900761727]
+texture_repeat = 2
+position = Vector2(100, 0)
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("9_uotqv")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Bottom Right Corner" type="Sprite2D" parent="Level Bounds" unique_id=1126180949]
+position = Vector2(100, 100)
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("10_4jdpr")
+centered = false
+
+[node name="Bottom Wall" type="Sprite2D" parent="Level Bounds" unique_id=972321918]
+texture_repeat = 2
+position = Vector2(0, 100)
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("11_tpnl4")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Level" type="Node2D" parent="." unique_id=1150618990]
+script = ExtResource("12_l3umh")
+
+[node name="IShelf" parent="Level" unique_id=1949434862 instance=ExtResource("13_yy304")]
+position = Vector2(900, 300)
+gridPos = Vector2i(9, 3)
+
+[node name="Wall" parent="Level" unique_id=1767437321 instance=ExtResource("13_ea0j4")]
+position = Vector2(0, 500)
+gridPos = Vector2i(0, 5)
+
+[node name="Wall19" parent="Level" unique_id=500058134 instance=ExtResource("13_ea0j4")]
+position = Vector2(0, 300)
+gridPos = Vector2i(0, 3)
+
+[node name="Wall20" parent="Level" unique_id=328310513 instance=ExtResource("13_ea0j4")]
+position = Vector2(100, 300)
+gridPos = Vector2i(1, 3)
+
+[node name="Wall21" parent="Level" unique_id=1780608737 instance=ExtResource("13_ea0j4")]
+position = Vector2(200, 300)
+gridPos = Vector2i(2, 3)
+
+[node name="Wall22" parent="Level" unique_id=2037353811 instance=ExtResource("13_ea0j4")]
+position = Vector2(300, 300)
+gridPos = Vector2i(3, 3)
+
+[node name="Wall23" parent="Level" unique_id=862219118 instance=ExtResource("13_ea0j4")]
+position = Vector2(400, 300)
+gridPos = Vector2i(4, 3)
+
+[node name="Wall24" parent="Level" unique_id=1384296887 instance=ExtResource("13_ea0j4")]
+position = Vector2(500, 300)
+gridPos = Vector2i(5, 3)
+
+[node name="Wall25" parent="Level" unique_id=162600011 instance=ExtResource("13_ea0j4")]
+position = Vector2(600, 300)
+gridPos = Vector2i(6, 3)
+
+[node name="Wall26" parent="Level" unique_id=1678492954 instance=ExtResource("13_ea0j4")]
+position = Vector2(700, 300)
+gridPos = Vector2i(7, 3)
+
+[node name="Wall27" parent="Level" unique_id=44506755 instance=ExtResource("13_ea0j4")]
+position = Vector2(800, 300)
+gridPos = Vector2i(8, 3)
+
+[node name="Wall29" parent="Level" unique_id=730721337 instance=ExtResource("13_ea0j4")]
+position = Vector2(1000, 300)
+gridPos = Vector2i(10, 3)
+
+[node name="Wall30" parent="Level" unique_id=1596348465 instance=ExtResource("13_ea0j4")]
+position = Vector2(1100, 300)
+gridPos = Vector2i(11, 3)
+
+[node name="Wall31" parent="Level" unique_id=1950693947 instance=ExtResource("13_ea0j4")]
+position = Vector2(1200, 300)
+gridPos = Vector2i(12, 3)
+
+[node name="Wall32" parent="Level" unique_id=1673057840 instance=ExtResource("13_ea0j4")]
+position = Vector2(1300, 300)
+gridPos = Vector2i(13, 3)
+
+[node name="Wall33" parent="Level" unique_id=128165907 instance=ExtResource("13_ea0j4")]
+position = Vector2(1400, 300)
+gridPos = Vector2i(14, 3)
+
+[node name="Wall34" parent="Level" unique_id=118077895 instance=ExtResource("13_ea0j4")]
+position = Vector2(1500, 300)
+gridPos = Vector2i(15, 3)
+
+[node name="Wall35" parent="Level" unique_id=836377648 instance=ExtResource("13_ea0j4")]
+position = Vector2(1600, 300)
+gridPos = Vector2i(16, 3)
+
+[node name="Wall36" parent="Level" unique_id=21730256 instance=ExtResource("13_ea0j4")]
+position = Vector2(1700, 300)
+gridPos = Vector2i(17, 3)
+
+[node name="Wall2" parent="Level" unique_id=205256215 instance=ExtResource("13_ea0j4")]
+position = Vector2(100, 500)
+gridPos = Vector2i(1, 5)
+
+[node name="Wall3" parent="Level" unique_id=1669169980 instance=ExtResource("13_ea0j4")]
+position = Vector2(200, 500)
+gridPos = Vector2i(2, 5)
+
+[node name="Wall4" parent="Level" unique_id=2003277282 instance=ExtResource("13_ea0j4")]
+position = Vector2(300, 500)
+gridPos = Vector2i(3, 5)
+
+[node name="Wall5" parent="Level" unique_id=880759963 instance=ExtResource("13_ea0j4")]
+position = Vector2(400, 500)
+gridPos = Vector2i(4, 5)
+
+[node name="Wall6" parent="Level" unique_id=1315166789 instance=ExtResource("13_ea0j4")]
+position = Vector2(500, 500)
+gridPos = Vector2i(5, 5)
+
+[node name="Wall7" parent="Level" unique_id=1880177952 instance=ExtResource("13_ea0j4")]
+position = Vector2(600, 500)
+gridPos = Vector2i(6, 5)
+
+[node name="Wall8" parent="Level" unique_id=71222627 instance=ExtResource("13_ea0j4")]
+position = Vector2(700, 500)
+gridPos = Vector2i(7, 5)
+
+[node name="Wall9" parent="Level" unique_id=1975409106 instance=ExtResource("13_ea0j4")]
+position = Vector2(900, 200)
+gridPos = Vector2i(9, 2)
+
+[node name="Wall28" parent="Level" unique_id=608607186 instance=ExtResource("13_ea0j4")]
+position = Vector2(1000, 200)
+gridPos = Vector2i(10, 2)
+
+[node name="Wall37" parent="Level" unique_id=1582697542 instance=ExtResource("13_ea0j4")]
+position = Vector2(800, 200)
+gridPos = Vector2i(8, 2)
+
+[node name="Wall10" parent="Level" unique_id=141110644 instance=ExtResource("13_ea0j4")]
+position = Vector2(1000, 500)
+gridPos = Vector2i(10, 5)
+
+[node name="Wall11" parent="Level" unique_id=1884058982 instance=ExtResource("13_ea0j4")]
+position = Vector2(800, 500)
+gridPos = Vector2i(8, 5)
+
+[node name="Wall40" parent="Level" unique_id=2109462577 instance=ExtResource("13_ea0j4")]
+position = Vector2(800, 600)
+gridPos = Vector2i(8, 6)
+
+[node name="Wall41" parent="Level" unique_id=411612090 instance=ExtResource("13_ea0j4")]
+position = Vector2(800, 700)
+gridPos = Vector2i(8, 7)
+
+[node name="Wall42" parent="Level" unique_id=717637908 instance=ExtResource("13_ea0j4")]
+position = Vector2(800, 800)
+gridPos = Vector2i(8, 8)
+
+[node name="Wall43" parent="Level" unique_id=1991795741 instance=ExtResource("13_ea0j4")]
+position = Vector2(800, 900)
+gridPos = Vector2i(8, 9)
+
+[node name="Wall44" parent="Level" unique_id=1070699516 instance=ExtResource("13_ea0j4")]
+position = Vector2(1000, 900)
+gridPos = Vector2i(10, 9)
+
+[node name="Wall45" parent="Level" unique_id=1131742323 instance=ExtResource("13_ea0j4")]
+position = Vector2(1000, 800)
+gridPos = Vector2i(10, 8)
+
+[node name="Wall46" parent="Level" unique_id=364384815 instance=ExtResource("13_ea0j4")]
+position = Vector2(1000, 600)
+gridPos = Vector2i(10, 6)
+
+[node name="Wall47" parent="Level" unique_id=863026939 instance=ExtResource("13_ea0j4")]
+position = Vector2(1000, 700)
+gridPos = Vector2i(10, 7)
+
+[node name="Wall39" parent="Level" unique_id=1660338509 instance=ExtResource("13_ea0j4")]
+position = Vector2(900, 900)
+gridPos = Vector2i(9, 9)
+
+[node name="Wall38" parent="Level" unique_id=655703627 instance=ExtResource("13_ea0j4")]
+position = Vector2(1000, 500)
+gridPos = Vector2i(10, 5)
+
+[node name="Wall12" parent="Level" unique_id=1701219279 instance=ExtResource("13_ea0j4")]
+position = Vector2(1100, 500)
+gridPos = Vector2i(11, 5)
+
+[node name="Wall13" parent="Level" unique_id=1092527873 instance=ExtResource("13_ea0j4")]
+position = Vector2(1200, 500)
+gridPos = Vector2i(12, 5)
+
+[node name="Wall14" parent="Level" unique_id=112449207 instance=ExtResource("13_ea0j4")]
+position = Vector2(1300, 500)
+gridPos = Vector2i(13, 5)
+
+[node name="Wall15" parent="Level" unique_id=487962546 instance=ExtResource("13_ea0j4")]
+position = Vector2(1400, 500)
+gridPos = Vector2i(14, 5)
+
+[node name="Wall16" parent="Level" unique_id=1606840156 instance=ExtResource("13_ea0j4")]
+position = Vector2(1500, 500)
+gridPos = Vector2i(15, 5)
+
+[node name="Wall17" parent="Level" unique_id=165183567 instance=ExtResource("13_ea0j4")]
+position = Vector2(1600, 500)
+gridPos = Vector2i(16, 5)
+
+[node name="Wall18" parent="Level" unique_id=113070086 instance=ExtResource("13_ea0j4")]
+position = Vector2(1700, 500)
+gridPos = Vector2i(17, 5)
+
+[node name="1_1Shelf" parent="Level" unique_id=1247912650 instance=ExtResource("14_vqggu")]
+position = Vector2(100, 400)
+gridPos = Vector2i(1, 4)
+
+[node name="FinishTile" parent="Level" unique_id=894600562 instance=ExtResource("15_ui8xp")]
+position = Vector2(1700, 400)
+gridPos = Vector2i(17, 4)
+
+[node name="Player" type="Node2D" parent="." unique_id=89305884 node_paths=PackedStringArray("sprite")]
+position = Vector2(0, 400)
+script = ExtResource("16_bn7qb")
+sprite = NodePath("AnimatedSprite2D")
+levelToUnlock = -1
+gridPos = Vector2i(0, 4)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1468446851]
+texture_filter = 1
+scale = Vector2(6.25, 6.25)
+sprite_frames = SubResource("SpriteFrames_g4yxy")
+centered = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2022541961]
+visible = false
+
+[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash")]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.089
+offset_bottom = -0.12000275
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("18_pywam")
+theme_override_font_sizes/font_size = 80
+text = "999"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("19_i0cd4")
+lowTimeFlash = NodePath("../LowTimeFlash")
+
+[node name="CRT Effect" type="ColorRect" parent="CanvasLayer" unique_id=1332028201]
+material = SubResource("ShaderMaterial_28vg0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LowTimeFlash" type="ColorRect" parent="CanvasLayer" unique_id=1100410621]
+material = SubResource("ShaderMaterial_8h5pd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.70498407, 0, 0.13417605, 1)
+
+[editable path="Level/IShelf"]
