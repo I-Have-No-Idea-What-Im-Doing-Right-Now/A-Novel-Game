@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://ysx1o0pofeph" path="res://Sprites/Level Visuals/Level Border Tile Bottom Right.png" id="10_5lg7m"]
 [ext_resource type="Texture2D" uid="uid://n27u8clieuyr" path="res://Sprites/Level Visuals/Level Border Tile Bottom.png" id="11_fvy3r"]
 [ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://Scripts/LevelControler.gd" id="12_f1g4w"]
+[ext_resource type="Texture2D" uid="uid://do3xkyh015eyg" path="res://Sprites/Level Tiles/Linked Shelves/I-90.png" id="13_fvdwk"]
 [ext_resource type="PackedScene" uid="uid://cjs0wlj6mcvvg" path="res://Scenes/Level Parts/Shelves/I_Shelf.tscn" id="13_kao8l"]
 [ext_resource type="PackedScene" uid="uid://c84016n1cvoro" path="res://Scenes/Level Parts/Wall.tscn" id="14_tvn4p"]
 [ext_resource type="PackedScene" uid="uid://bkctgnjfjyqiw" path="res://Scenes/Level Parts/FinishTile.tscn" id="15_dfxrv"]
@@ -149,18 +150,19 @@ region_rect = Rect2(0, 0, 16, 16)
 [node name="Level" type="Node2D" parent="." unique_id=1150618990]
 script = ExtResource("12_f1g4w")
 
-[node name="IShelf" parent="Level" unique_id=1949434862 instance=ExtResource("13_kao8l")]
-position = Vector2(700, 100)
-gridPos = Vector2i(7, 1)
-
-[node name="IShelf3" parent="Level" unique_id=732215621 instance=ExtResource("13_kao8l")]
+[node name="IShelf4" parent="Level" unique_id=1949434862 instance=ExtResource("13_kao8l")]
 position = Vector2(1000, 0)
-rotation = 1.5707964
+shelfRotation = 90
 offsets = Array[Vector2i]([Vector2i(-1, 0), Vector2i(-2, 0), Vector2i(-3, 0)])
 gridPos = Vector2i(10, 0)
 
-[node name="Sprite2D" parent="Level/IShelf3" index="0" unique_id=173492281]
-position = Vector2(0, -100)
+[node name="Sprite2D" parent="Level/IShelf4" index="0" unique_id=173492281]
+position = Vector2(-300, 0)
+texture = ExtResource("13_fvdwk")
+
+[node name="IShelf" parent="Level" unique_id=300813730 instance=ExtResource("13_kao8l")]
+position = Vector2(700, 100)
+gridPos = Vector2i(7, 1)
 
 [node name="IShelf2" parent="Level" unique_id=1217545635 instance=ExtResource("13_kao8l")]
 position = Vector2(1000, 100)
@@ -345,7 +347,7 @@ centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2022541961]
 
-[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash")]
+[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash", "player")]
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.089
@@ -358,6 +360,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("19_yioeb")
 lowTimeFlash = NodePath("../LowTimeFlash")
+player = NodePath("../../Player")
 
 [node name="CRT Effect" type="ColorRect" parent="CanvasLayer" unique_id=1332028201]
 material = SubResource("ShaderMaterial_28vg0")
@@ -376,6 +379,6 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.70498407, 0, 0.13417605, 1)
 
+[editable path="Level/IShelf4"]
 [editable path="Level/IShelf"]
-[editable path="Level/IShelf3"]
 [editable path="Level/IShelf2"]

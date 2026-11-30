@@ -1,20 +1,17 @@
 [gd_scene format=3 uid="uid://rrmje8ii4r2x"]
 
 [ext_resource type="Script" uid="uid://dnqqk5vy8brtb" path="res://Scripts/LinkedShelf.gd" id="1_o71eq"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_38or4"]
+[ext_resource type="Texture2D" uid="uid://gg2le7l0b6bs" path="res://Sprites/Level Tiles/Linked Shelves/J-0.png" id="2_t34qw"]
 
 [node name="JShelf" type="Node2D" unique_id=1549041074]
 script = ExtResource("1_o71eq")
 offsets = Array[Vector2i]([Vector2i(0, 1), Vector2i(0, 2), Vector2i(-1, 2)])
+spriteName = "J-"
+customSpriteOffsets = Array[Vector2]([Vector2(-1, 0), Vector2(-2, -1), Vector2(0, -2), Vector2(0, 0)])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1499640485]
-scale = Vector2(100, 300)
-texture = SubResource("PlaceholderTexture2D_38or4")
+texture_filter = 1
+position = Vector2(-100, 0)
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("2_t34qw")
 centered = false
-
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1773827791]
-scale = Vector2(200, 100)
-texture = SubResource("PlaceholderTexture2D_38or4")
-centered = false
-offset = Vector2(-0.5, 2)

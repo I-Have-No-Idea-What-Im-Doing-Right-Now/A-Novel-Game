@@ -1,20 +1,17 @@
 [gd_scene format=3 uid="uid://c07si7dkrhnix"]
 
 [ext_resource type="Script" uid="uid://dnqqk5vy8brtb" path="res://Scripts/LinkedShelf.gd" id="1_mieem"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_vvpc3"]
+[ext_resource type="Texture2D" uid="uid://cabq3qo8druhg" path="res://Sprites/Level Tiles/Linked Shelves/Z-0.png" id="2_mmh36"]
 
 [node name="ZShelf" type="Node2D" unique_id=1734102921]
+texture_filter = 1
 script = ExtResource("1_mieem")
 offsets = Array[Vector2i]([Vector2i(1, 0), Vector2i(1, 1), Vector2i(2, 1)])
+rotationLimit = 180
+spriteName = "Z-"
+customSpriteOffsets = Array[Vector2]([Vector2(0, 0), Vector2(-1, 0), Vector2(-1, -1), Vector2(-1, 0)])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1681660072]
-scale = Vector2(200, 100)
-texture = SubResource("PlaceholderTexture2D_vvpc3")
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("2_mmh36")
 centered = false
-
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1218728484]
-scale = Vector2(200, 100)
-texture = SubResource("PlaceholderTexture2D_vvpc3")
-centered = false
-offset = Vector2(0.5, 1)

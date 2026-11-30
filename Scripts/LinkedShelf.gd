@@ -2,21 +2,35 @@
 extends BookshelfTile
 class_name LinkedShelf
 
+@export var shelfRotation: int = 0
+
 @export var offsets: Array[Vector2i] = []
-@export_tool_button("Rotate 90º") var rotateCallable: Callable = func():
-	for i in range(offsets.size()):
-		offsets[i] = Vector2i(-offsets[i].y, offsets[i].x) 
-	rotate(PI / 2)
+@export_range(0, 360, 90, "prefer_slider") var rotationLimit: int = 360
+@export var spriteName: String = ""
+@export var customSpriteOffsets: Array[Vector2] = [Vector2(0, 0), Vector2(0, -1), Vector2(-1, -1), Vector2(-1, 0)]
+@export_tool_button("Rotate 90º", "RotateRight") var rotateCallable: Callable = func():
+	
 	var siblingOffset: Vector2
-	var normalizedAngle: int = round(fposmod(rotation_degrees, 360.0))
-	rotation_degrees = normalizedAngle
-	if normalizedAngle == 0: siblingOffset = Vector2(0, 0)
-	if normalizedAngle == 90: siblingOffset = Vector2(0, -1)
-	if normalizedAngle == 180: siblingOffset = Vector2(-1, -1)
-	if normalizedAngle == 270: siblingOffset = Vector2(-1, 0)
+	var oldAngle = shelfRotation
+	shelfRotation += 90
+	var normalizedAngle: int = posmod(shelfRotation, rotationLimit)
+	shelfRotation = normalizedAngle
+	var ammountRotated: int = posmod(shelfRotation - oldAngle, 360) # Calculate the effective ammount rotated in case modulo messes things up
+	
+	for n in range(ammountRotated / 90):
+		for i in range(offsets.size()):
+			offsets[i] = Vector2i(-offsets[i].y, offsets[i].x)
+	print("Rotated to %dº" % shelfRotation)
+	
+	if normalizedAngle == 0: siblingOffset = customSpriteOffsets[0]
+	if normalizedAngle == 90: siblingOffset = customSpriteOffsets[1]
+	if normalizedAngle == 180: siblingOffset = customSpriteOffsets[2]
+	if normalizedAngle == 270: siblingOffset = customSpriteOffsets[3]
 	for child in get_children():
-		if child is Node2D:
+		if child is Sprite2D:
 			child.position = siblingOffset * LevelInfo.TILE_SIZE
+			assert(load("res://Sprites/Level Tiles/Linked Shelves/%s%d.png" % [spriteName, normalizedAngle]), "Could not find sprite %s%d" % [spriteName, normalizedAngle])
+			child.texture = load("res://Sprites/Level Tiles/Linked Shelves/%s%d.png" % [spriteName, normalizedAngle])
 
 func _ready() -> void:
 	super()

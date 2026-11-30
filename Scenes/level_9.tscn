@@ -163,6 +163,9 @@ gridPos = Vector2i(9, 1)
 position = Vector2(600, 0)
 gridPos = Vector2i(6, 0)
 
+[node name="Sprite2D" parent="Level/TShelf" index="0" unique_id=551688726]
+texture_filter = 1
+
 [node name="1_1Shelf" parent="Level" unique_id=1247912650 instance=ExtResource("15_vx75l")]
 position = Vector2(900, 0)
 gridPos = Vector2i(9, 0)
@@ -346,7 +349,7 @@ centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2022541961]
 
-[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash")]
+[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash", "player")]
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.089
@@ -359,6 +362,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("19_4g5s2")
 lowTimeFlash = NodePath("../LowTimeFlash")
+player = NodePath("../../Player")
 
 [node name="CRT Effect" type="ColorRect" parent="CanvasLayer" unique_id=1332028201]
 material = SubResource("ShaderMaterial_28vg0")

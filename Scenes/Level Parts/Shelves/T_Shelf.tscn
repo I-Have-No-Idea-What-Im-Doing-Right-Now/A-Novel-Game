@@ -1,20 +1,15 @@
 [gd_scene format=3 uid="uid://ce4jp7cyrukia"]
 
 [ext_resource type="Script" uid="uid://dnqqk5vy8brtb" path="res://Scripts/LinkedShelf.gd" id="1_d0stk"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_38or4"]
+[ext_resource type="Texture2D" uid="uid://c6nq8t7k5rgrf" path="res://Sprites/Level Tiles/Linked Shelves/T-0.png" id="2_6ss4g"]
 
 [node name="TShelf" type="Node2D" unique_id=1295342012]
 script = ExtResource("1_d0stk")
 offsets = Array[Vector2i]([Vector2i(1, 0), Vector2i(2, 0), Vector2i(1, 1)])
+spriteName = "T-"
+customSpriteOffsets = Array[Vector2]([Vector2(0, 0), Vector2(-1, 0), Vector2(-2, -1), Vector2(0, -2)])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=551688726]
-scale = Vector2(300, 100)
-texture = SubResource("PlaceholderTexture2D_38or4")
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("2_6ss4g")
 centered = false
-
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1888743537]
-scale = Vector2(100, 200)
-texture = SubResource("PlaceholderTexture2D_38or4")
-centered = false
-offset = Vector2(1, 0)

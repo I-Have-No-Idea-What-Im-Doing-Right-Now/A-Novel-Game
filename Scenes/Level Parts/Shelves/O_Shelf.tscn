@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://cvtt8o0si3yqq"]
 
 [ext_resource type="Script" uid="uid://dnqqk5vy8brtb" path="res://Scripts/LinkedShelf.gd" id="1_mklt8"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_38or4"]
+[ext_resource type="Texture2D" uid="uid://c8y5oypw5oa8c" path="res://Sprites/Level Tiles/Linked Shelves/O-0.png" id="2_hl67x"]
 
 [node name="OShelf" type="Node2D" unique_id=778559195]
 script = ExtResource("1_mklt8")
-offsets = Array[Vector2i]([Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)])
+offsets = Array[Vector2i]([Vector2i(0, 1), Vector2i(1, 0), Vector2i(1, 1)])
+rotationLimit = 0
+spriteName = "O-"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1974331193]
-scale = Vector2(200, 200)
-texture = SubResource("PlaceholderTexture2D_38or4")
+texture_filter = 1
+scale = Vector2(6.25, 6.25)
+texture = ExtResource("2_hl67x")
 centered = false

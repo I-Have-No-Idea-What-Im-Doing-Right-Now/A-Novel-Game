@@ -2,7 +2,8 @@
 extends Node2D
 class_name PlayerControler
 
-const ANIMLENGTH = 0.05
+const ANIMLENGTH: float = 0.05
+var takeInput: bool = true
 @export var sprite: AnimatedSprite2D
 @export var levelToUnlock: int = 2
 
@@ -51,6 +52,8 @@ func process_animation(delta: float) -> void:
 	position = animStartPos.lerp(targetPos, _animProgress**2 * (6*_animProgress**3 - 15*_animProgress**2 + 10*_animProgress))
 
 func process_input(delta: float) -> void:
+	if not takeInput: return
+	
 	const repeatDelay: float = 0.35
 	
 	timeSinceInput += delta

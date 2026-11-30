@@ -18,9 +18,11 @@
 [ext_resource type="PackedScene" uid="uid://bkctgnjfjyqiw" path="res://Scenes/Level Parts/FinishTile.tscn" id="15_y233x"]
 [ext_resource type="PackedScene" uid="uid://cvtt8o0si3yqq" path="res://Scenes/Level Parts/Shelves/O_Shelf.tscn" id="16_2rdev"]
 [ext_resource type="Script" uid="uid://be5u8unvuxf5" path="res://Scripts/PlayerControler.gd" id="16_vu0bl"]
+[ext_resource type="Texture2D" uid="uid://41bimt3epebd" path="res://Sprites/Level Tiles/Linked Shelves/J-270.png" id="17_bbt4y"]
 [ext_resource type="Texture2D" uid="uid://blywkqubb2mdr" path="res://Sprites/Player.png" id="17_t5oqk"]
 [ext_resource type="FontFile" uid="uid://deoxjy7s4j1ro" path="res://UI/Fonts/Redaction35/Redaction35-Bold.ttf" id="18_c5jvk"]
 [ext_resource type="Script" uid="uid://dsxy7s44fda0n" path="res://Scripts/TimerControler.gd" id="19_l3rrl"]
+[ext_resource type="Texture2D" uid="uid://cut2aifigg5y2" path="res://Sprites/Level Tiles/Linked Shelves/L-90.png" id="19_ob78e"]
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="20_8i4py"]
 [ext_resource type="Shader" uid="uid://c1ga6qiig4bpe" path="res://Shaders/LowTime.gdshader" id="21_axnpe"]
 
@@ -159,30 +161,6 @@ gridPos = Vector2i(5, 1)
 [node name="IShelf2" parent="Level" unique_id=1217545635 instance=ExtResource("13_td06s")]
 position = Vector2(1200, 100)
 gridPos = Vector2i(12, 1)
-
-[node name="LShelf" parent="Level" unique_id=1588990465 instance=ExtResource("14_lb31r")]
-position = Vector2(1200, 0)
-rotation = 1.5707964
-offsets = Array[Vector2i]([Vector2i(-1, 0), Vector2i(-2, 0), Vector2i(-2, 1)])
-gridPos = Vector2i(12, 0)
-
-[node name="Sprite2D" parent="Level/LShelf" index="0" unique_id=996322939]
-position = Vector2(0, -100)
-
-[node name="Sprite2D2" parent="Level/LShelf" index="1" unique_id=1267424445]
-position = Vector2(0, -100)
-
-[node name="JShelf" parent="Level" unique_id=1549041074 instance=ExtResource("15_vfvy1")]
-position = Vector2(500, 0)
-rotation = 4.712389
-offsets = Array[Vector2i]([Vector2i(1, 0), Vector2i(2, 0), Vector2i(2, 1)])
-gridPos = Vector2i(5, 0)
-
-[node name="Sprite2D" parent="Level/JShelf" index="0" unique_id=1499640485]
-position = Vector2(-100, 0)
-
-[node name="Sprite2D2" parent="Level/JShelf" index="1" unique_id=1773827791]
-position = Vector2(-100, 0)
 
 [node name="OShelf" parent="Level" unique_id=778559195 instance=ExtResource("16_2rdev")]
 position = Vector2(800, 300)
@@ -376,6 +354,26 @@ gridPos = Vector2i(13, 3)
 position = Vector2(1700, 400)
 gridPos = Vector2i(17, 4)
 
+[node name="JShelf" parent="Level" unique_id=1549041074 instance=ExtResource("15_vfvy1")]
+position = Vector2(500, 0)
+shelfRotation = 270
+offsets = Array[Vector2i]([Vector2i(1, 0), Vector2i(2, 0), Vector2i(2, 1)])
+gridPos = Vector2i(5, 0)
+
+[node name="Sprite2D" parent="Level/JShelf" index="0" unique_id=1499640485]
+position = Vector2(0, 0)
+texture = ExtResource("17_bbt4y")
+
+[node name="LShelf" parent="Level" unique_id=1588990465 instance=ExtResource("14_lb31r")]
+position = Vector2(1200, 0)
+shelfRotation = 90
+offsets = Array[Vector2i]([Vector2i(-1, 0), Vector2i(-2, 0), Vector2i(-2, 1)])
+gridPos = Vector2i(12, 0)
+
+[node name="Sprite2D" parent="Level/LShelf" index="0" unique_id=996322939]
+position = Vector2(-200, 0)
+texture = ExtResource("19_ob78e")
+
 [node name="Player" type="Node2D" parent="." unique_id=89305884 node_paths=PackedStringArray("sprite")]
 position = Vector2(0, 400)
 script = ExtResource("16_vu0bl")
@@ -391,7 +389,7 @@ centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2022541961]
 
-[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash")]
+[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash", "player")]
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.089
@@ -404,6 +402,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("19_l3rrl")
 lowTimeFlash = NodePath("../LowTimeFlash")
+player = NodePath("../../Player")
 
 [node name="CRT Effect" type="ColorRect" parent="CanvasLayer" unique_id=1332028201]
 material = SubResource("ShaderMaterial_28vg0")
@@ -424,6 +423,6 @@ color = Color(0.70498407, 0, 0.13417605, 1)
 
 [editable path="Level/IShelf"]
 [editable path="Level/IShelf2"]
-[editable path="Level/LShelf"]
-[editable path="Level/JShelf"]
 [editable path="Level/OShelf"]
+[editable path="Level/JShelf"]
+[editable path="Level/LShelf"]
