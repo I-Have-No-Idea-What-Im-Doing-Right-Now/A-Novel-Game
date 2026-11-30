@@ -57,6 +57,14 @@ script = ExtResource("1_tf1g1")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1999429999]
 layer = -10
 
+[node name="Background" type="ColorRect" parent="CanvasLayer" unique_id=1370748850]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15307656, 0.15307656, 0.15307647, 1)
+
 [node name="CRT Effect" type="ColorRect" parent="CanvasLayer" unique_id=1096720860]
 material = SubResource("ShaderMaterial_to7mc")
 anchors_preset = 15

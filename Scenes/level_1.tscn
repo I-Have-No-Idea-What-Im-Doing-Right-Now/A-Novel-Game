@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://daggp8a3w0g30" path="res://Sprites/Level Visuals/Level Border Tile Bottom Left.png" id="18_gcla0"]
 [ext_resource type="Texture2D" uid="uid://cdkkyi6i3x6d1" path="res://Sprites/Level Visuals/Level Border Tile Right.png" id="19_vr6f4"]
 [ext_resource type="Texture2D" uid="uid://ysx1o0pofeph" path="res://Sprites/Level Visuals/Level Border Tile Bottom Right.png" id="20_u5cqy"]
+[ext_resource type="FontFile" uid="uid://pdyktheqod6h" path="res://UI/Fonts/Redaction35/Redaction35-Regular.ttf" id="21_imks0"]
 [ext_resource type="Texture2D" uid="uid://n27u8clieuyr" path="res://Sprites/Level Visuals/Level Border Tile Bottom.png" id="21_u0op5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_53aqy"]
@@ -234,6 +235,33 @@ sprite_frames = SubResource("SpriteFrames_g4yxy")
 centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2022541961]
+
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=439584013]
+anchors_preset = -1
+anchor_right = 0.344
+anchor_bottom = 0.32700002
+offset_left = 1149.0
+offset_top = 697.0
+offset_right = 1237.52
+offset_bottom = 696.83997
+theme_override_fonts/font = ExtResource("21_imks0")
+theme_override_font_sizes/font_size = 50
+text = "Your goal is the book.
+Make it before time
+runs out."
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=638749130]
+anchors_preset = -1
+anchor_right = 0.344
+anchor_bottom = 0.32700002
+offset_left = 431.0
+offset_top = 87.0
+offset_right = 108.51996
+offset_bottom = -141.16003
+theme_override_fonts/font = ExtResource("21_imks0")
+theme_override_font_sizes/font_size = 50
+text = "WASD to move.
+Arrows to shift."
 
 [node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash", "player")]
 anchors_preset = -1

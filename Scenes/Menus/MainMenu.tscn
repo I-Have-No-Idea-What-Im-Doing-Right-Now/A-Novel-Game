@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bsf0s2fljuh4u"]
 
-[ext_resource type="Script" uid="uid://bmlnkncq2lor0" path="res://UiActions.gd" id="1_tfrft"]
+[ext_resource type="Script" uid="uid://bmlnkncq2lor0" path="res://Scripts/UiActions.gd" id="1_tfrft"]
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="2_tfrft"]
 [ext_resource type="FontFile" uid="uid://pdyktheqod6h" path="res://UI/Fonts/Redaction35/Redaction35-Regular.ttf" id="3_mc63j"]
 [ext_resource type="Theme" uid="uid://bhqcg2f5qfviu" path="res://UI/Themes/ButtonTheme.tres" id="4_q15nq"]
@@ -57,6 +57,14 @@ script = ExtResource("1_tfrft")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=355132878]
 layer = -10
 
+[node name="Background" type="ColorRect" parent="CanvasLayer" unique_id=1412736439]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15307656, 0.15307656, 0.15307647, 1)
+
 [node name="CRT Effect" type="ColorRect" parent="CanvasLayer" unique_id=698637438]
 material = SubResource("ShaderMaterial_iwfq2")
 anchors_preset = 15
@@ -90,6 +98,7 @@ custom_maximum_size = Vector2(-1, 150)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_q15nq")
+disabled = true
 text = "Options"
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=445001949]

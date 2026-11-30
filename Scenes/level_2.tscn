@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://5btc1ufq1v3d" path="res://Scripts/LevelControler.gd" id="12_27s1b"]
 [ext_resource type="PackedScene" uid="uid://cjs0wlj6mcvvg" path="res://Scenes/Level Parts/Shelves/I_Shelf.tscn" id="13_vib74"]
 [ext_resource type="PackedScene" uid="uid://c84016n1cvoro" path="res://Scenes/Level Parts/Wall.tscn" id="14_m5eas"]
+[ext_resource type="Texture2D" uid="uid://do3xkyh015eyg" path="res://Sprites/Level Tiles/Linked Shelves/I-90.png" id="15_ijtdf"]
 [ext_resource type="PackedScene" uid="uid://bkctgnjfjyqiw" path="res://Scenes/Level Parts/FinishTile.tscn" id="15_riph3"]
 [ext_resource type="Script" uid="uid://be5u8unvuxf5" path="res://Scripts/PlayerControler.gd" id="16_vf7mf"]
 [ext_resource type="Texture2D" uid="uid://blywkqubb2mdr" path="res://Sprites/Player.png" id="17_bn6bc"]
@@ -273,14 +274,15 @@ gridPos = Vector2i(10, 9)
 position = Vector2(1700, 400)
 gridPos = Vector2i(17, 4)
 
-[node name="IShelf2" parent="Level" unique_id=1484587843 instance=ExtResource("13_vib74")]
+[node name="IShelf" parent="." unique_id=509550555 instance=ExtResource("13_vib74")]
 position = Vector2(1200, 200)
-rotation = 1.5707964
+shelfRotation = 90
 offsets = Array[Vector2i]([Vector2i(-1, 0), Vector2i(-2, 0), Vector2i(-3, 0)])
 gridPos = Vector2i(12, 2)
 
-[node name="Sprite2D" parent="Level/IShelf2" index="0" unique_id=173492281]
-position = Vector2(0, -100)
+[node name="Sprite2D" parent="IShelf" index="0" unique_id=173492281]
+position = Vector2(-300, 0)
+texture = ExtResource("15_ijtdf")
 
 [node name="Player" type="Node2D" parent="." unique_id=89305884 node_paths=PackedStringArray("sprite")]
 position = Vector2(0, 400)
@@ -330,4 +332,4 @@ grow_vertical = 2
 color = Color(0.70498407, 0, 0.13417605, 1)
 
 [editable path="Level/IShelf"]
-[editable path="Level/IShelf2"]
+[editable path="IShelf"]

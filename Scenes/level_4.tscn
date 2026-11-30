@@ -19,6 +19,7 @@
 [ext_resource type="FontFile" uid="uid://deoxjy7s4j1ro" path="res://UI/Fonts/Redaction35/Redaction35-Bold.ttf" id="18_m8cc7"]
 [ext_resource type="Script" uid="uid://dsxy7s44fda0n" path="res://Scripts/TimerControler.gd" id="19_owuw0"]
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="20_v78b6"]
+[ext_resource type="FontFile" uid="uid://pdyktheqod6h" path="res://UI/Fonts/Redaction35/Redaction35-Regular.ttf" id="21_a51ki"]
 [ext_resource type="Shader" uid="uid://c1ga6qiig4bpe" path="res://Shaders/LowTime.gdshader" id="21_g5bgm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_53aqy"]
@@ -323,6 +324,20 @@ sprite_frames = SubResource("SpriteFrames_g4yxy")
 centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2022541961]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=301156375]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -280.0
+offset_bottom = -184.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("21_a51ki")
+theme_override_font_sizes/font_size = 80
+text = "Hold WASD to move faster."
+horizontal_alignment = 1
 
 [node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash", "player")]
 anchors_preset = -1
