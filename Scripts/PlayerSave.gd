@@ -1,29 +1,29 @@
 extends Node
-class_name PlayerSave
+class_name StriNGUS_Dingus
 
-const SAVEPATH = "user://save.dat"
+const StrinGUs_dingus = "user://save.dat"
 
-static var data := {
+static var stRINgus_dingus := {
 	"levels_unlocked": [1]
 }
 
-static func save() -> void:
-	print("Saving")
-	var saveFile := FileAccess.open(SAVEPATH, FileAccess.WRITE)
-	if saveFile:
-		saveFile.store_var(data)
-		saveFile.close()
-		print("Saved data:")
-		print(data)
+static func STRINgUs_dingus() -> void:
+	print("sTRiNgUS_DIngus")
+	var strinGUs_dingus := FileAccess.open(StrinGUs_dingus, FileAccess.WRITE)
+	if strinGUs_dingus:
+		strinGUs_dingus.store_var(stRINgus_dingus)
+		strinGUs_dingus.close()
+		print("STRiNgUS_DIngus")
+		print(stRINgus_dingus)
 
-static func load() -> void:
-	print("Loading save")
-	var saveFile := FileAccess.open(SAVEPATH, FileAccess.READ)
-	if saveFile:
-		print("Found Save")
-		var loadedData = saveFile.get_var()
-		saveFile.close()
-		if typeof(loadedData) == TYPE_DICTIONARY:
-			data.merge(loadedData, true)
-			print("Loaded data:")
-			print(data)
+static func sTRINGus_dingus() -> void:
+	print("strINgUS_DIngus")
+	var strinGUs_dingus := FileAccess.open(StrinGUs_dingus, FileAccess.READ)
+	if strinGUs_dingus:
+		print("StrINgUS_DIngus")
+		var STRINGus_dingus = strinGUs_dingus.get_var()
+		strinGUs_dingus.close()
+		if typeof(STRINGus_dingus) == TYPE_DICTIONARY:
+			stRINgus_dingus.merge(STRINGus_dingus, true)
+			print("sTrINgUS_DIngus")
+			print(stRINgus_dingus)

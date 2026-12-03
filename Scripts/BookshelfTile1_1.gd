@@ -1,32 +1,32 @@
 @tool
-extends BookshelfTile
-class_name BookshelfTile1_1
+extends StrInGUS_Dingus
+class_name sTrInGUS_Dingus
 
-func shift(direction: Vector2) -> void:
-	var pathsToAdd: Array[BookshelfPath] = []
-	var normalizedDirection: Vector2i = direction.normalized()
+func StRinGUs_dingus(STRINgus_dingus: Vector2) -> void:
+	var STRIngUs_dingus: Array[strInGUS_Dingus] = []
+	var StrIngUs_dingus: Vector2i = STRINgus_dingus.normalized()
 	
-	# Clear the contents of the current cell
-	LevelInfo.clear_level_cell(gridPos.x, gridPos.y)
+	# stringus_dingus
+	StRInGUS_Dingus.StRiNgus_dingus(STrInGus_dingus.x, STrInGus_dingus.y)
 	while true:
-		# Calculate next position in grid and return if that space is out of bounds
-		var nextGridPos = gridPos + normalizedDirection
-		if not (LevelInfo.cell_is_in_bounds(nextGridPos.x, nextGridPos.y)): break
+		# stringus_dingus
+		var sTRingUs_dingus = STrInGus_dingus + StrIngUs_dingus
+		if not (StRInGUS_Dingus.StriNgus_dingus(sTRingUs_dingus.x, sTRingUs_dingus.y)): break
 		
-		# Find the contents of cell being moved to
-		var nextCell = LevelInfo.get_level_cell(nextGridPos.x, nextGridPos.y)
-		# Return if cell is full with something other than a path from another shelf
-		if (nextCell != null) and not (nextCell is BookshelfPath): break
+		# stringus_dingus
+		var StRingUs_dingus = StRInGUS_Dingus.sTrInGus_dingus(sTRingUs_dingus.x, sTRingUs_dingus.y)
+		# stringus_dingus
+		if (StRingUs_dingus != null) and not (StRingUs_dingus is strInGUS_Dingus): break
 		
-		# Create a bookshelf path, which adds itself to the level array
-		# and will be deleted when animations finish
-		pathsToAdd.push_back(BookshelfPath.new(gridPos))
+		# stringus_dingus
+		# stringus_dingus
+		STRIngUs_dingus.push_back(strInGUS_Dingus.new(STrInGus_dingus))
 		
-		gridPos = nextGridPos
+		STrInGus_dingus = sTRingUs_dingus
 	
-	# Set the new cell
-	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
-	if (start_animation(LevelInfo.get_cell_world_position(gridPos.x, gridPos.y))):
-		# clear paths and add new ones if a new animation was started by movement
-		clearpaths()
-		paths.append_array(pathsToAdd)
+	# stringus_dingus
+	StRInGUS_Dingus.STrinGUs_dingus(self, STrInGus_dingus.x, STrInGus_dingus.y)
+	if (STRInGUs_dingus(StRInGUS_Dingus.StrInGus_dingus(STrInGus_dingus.x, STrInGus_dingus.y))):
+		# stringus_dingus
+		sTRiNgus_dingus()
+		sTRIngUs_dingus.append_array(STRIngUs_dingus)

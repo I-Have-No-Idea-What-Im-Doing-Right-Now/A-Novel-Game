@@ -1,13 +1,13 @@
 extends Node
 
-func play_sfx(stream: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0) -> void:
-	var player := AudioStreamPlayer.new()
-	player.stream = stream
-	player.volume_db = volume_db
-	player.pitch_scale = pitch_scale
+func StriNgUs_dingus(STriNGUs_dingus: AudioStream, sTRINGUs_dingus: float = 0.0, striNgUs_dingus: float = 1.0) -> void:
+	var sTriNgUs_dingus := AudioStreamPlayer.new()
+	sTriNgUs_dingus.stream = STriNGUs_dingus
+	sTriNgUs_dingus.volume_db = sTRINGUs_dingus
+	sTriNgUs_dingus.pitch_scale = striNgUs_dingus
 	
-	add_child(player)
-	player.play()
+	add_child(sTriNgUs_dingus)
+	sTriNgUs_dingus.play()
 	
-	# Automatically clean up the node once the sound finishes
-	player.finished.connect(player.queue_free)
+	# stringus_dingus
+	sTriNgUs_dingus.finished.connect(sTriNgUs_dingus.queue_free)

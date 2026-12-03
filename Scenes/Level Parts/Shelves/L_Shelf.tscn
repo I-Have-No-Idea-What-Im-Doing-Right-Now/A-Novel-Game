@@ -5,9 +5,9 @@
 
 [node name="LShelf" type="Node2D" unique_id=1588990465]
 script = ExtResource("1_q4ysg")
-offsets = Array[Vector2i]([Vector2i(0, 1), Vector2i(0, 2), Vector2i(1, 2)])
-spriteName = "L-"
-customSpriteOffsets = Array[Vector2]([Vector2(0, 0), Vector2(-2, 0), Vector2(-1, -2), Vector2(0, -1)])
+STrIngUs_dingus = Array[Vector2i]([Vector2i(0, 1), Vector2i(0, 2), Vector2i(1, 2)])
+sTRInGUs_dingus = "L-"
+sTrINgus_dingus = Array[Vector2]([Vector2(0, 0), Vector2(-2, 0), Vector2(-1, -2), Vector2(0, -1)])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=996322939]
 texture_filter = 1

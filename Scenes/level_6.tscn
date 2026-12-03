@@ -60,32 +60,32 @@ animations = [{
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_28vg0"]
 shader = ExtResource("20_ekddn")
-shader_parameter/DistortionCoeff = 0.05
-shader_parameter/timeLeft = 1000.0
+shader_parameter/sTrinGus_dingus = 0.05
+shader_parameter/strINGUs_dingus = 1000.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8h5pd"]
 shader = ExtResource("21_5ee3x")
-shader_parameter/timeLeft = 1000.0
+shader_parameter/strINGUs_dingus = 1000.0
 
-[node name="LevelTemplate" type="Node2D" unique_id=1681965894 node_paths=PackedStringArray("levelBounds")]
+[node name="LevelTemplate" type="Node2D" unique_id=1681965894 node_paths=PackedStringArray("StRiNGus_dingus")]
 script = ExtResource("1_7iarf")
-levelBounds = NodePath("Level Bounds")
-levelSize = Vector2i(18, 9)
+StRiNGus_dingus = NodePath("Level Bounds")
+StrINGus_dingus = Vector2i(18, 9)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=289214406]
 position = Vector2(900, 425)
 editor_draw_limits = true
 
-[node name="Level Bounds" type="Node2D" parent="." unique_id=1673508269 node_paths=PackedStringArray("topWall", "topRightCorner", "leftWall", "bottomLeftCorner", "rightWall", "bottomRightCorner", "bottomWall")]
+[node name="Level Bounds" type="Node2D" parent="." unique_id=1673508269 node_paths=PackedStringArray("STrINGUs_dingus", "sTrINGUs_dingus", "STriNGus_dingus", "StRIngus_dingus", "STrINgUs_dingus", "sTRIngus_dingus", "STRIngus_dingus")]
 texture_filter = 1
 script = ExtResource("2_omaiq")
-topWall = NodePath("Top Wall")
-topRightCorner = NodePath("Top Right Corner")
-leftWall = NodePath("Left Wall")
-bottomLeftCorner = NodePath("Bottom Left Corner")
-rightWall = NodePath("Right Wall")
-bottomRightCorner = NodePath("Bottom Right Corner")
-bottomWall = NodePath("Bottom Wall")
+STrINGUs_dingus = NodePath("Top Wall")
+sTrINGUs_dingus = NodePath("Top Right Corner")
+STriNGus_dingus = NodePath("Left Wall")
+StRIngus_dingus = NodePath("Bottom Left Corner")
+STrINgUs_dingus = NodePath("Right Wall")
+sTRIngus_dingus = NodePath("Bottom Right Corner")
+STRIngus_dingus = NodePath("Bottom Wall")
 
 [node name="Top Wall" type="Sprite2D" parent="Level Bounds" unique_id=758973475]
 texture_repeat = 2
@@ -152,9 +152,9 @@ script = ExtResource("12_f1g4w")
 
 [node name="IShelf4" parent="Level" unique_id=1949434862 instance=ExtResource("13_kao8l")]
 position = Vector2(1000, 0)
-shelfRotation = 90
-offsets = Array[Vector2i]([Vector2i(-1, 0), Vector2i(-2, 0), Vector2i(-3, 0)])
-gridPos = Vector2i(10, 0)
+stRinGUs_dingus = 90
+STrIngUs_dingus = Array[Vector2i]([Vector2i(-1, 0), Vector2i(-2, 0), Vector2i(-3, 0)])
+STrInGus_dingus = Vector2i(10, 0)
 
 [node name="Sprite2D" parent="Level/IShelf4" index="0" unique_id=173492281]
 position = Vector2(-300, 0)
@@ -162,182 +162,182 @@ texture = ExtResource("13_fvdwk")
 
 [node name="IShelf" parent="Level" unique_id=300813730 instance=ExtResource("13_kao8l")]
 position = Vector2(700, 100)
-gridPos = Vector2i(7, 1)
+STrInGus_dingus = Vector2i(7, 1)
 
 [node name="IShelf2" parent="Level" unique_id=1217545635 instance=ExtResource("13_kao8l")]
 position = Vector2(1000, 100)
-gridPos = Vector2i(10, 1)
+STrInGus_dingus = Vector2i(10, 1)
 
 [node name="Wall2" parent="Level" unique_id=1587711772 instance=ExtResource("14_tvn4p")]
 position = Vector2(1700, 500)
-gridPos = Vector2i(17, 5)
+STrInGus_dingus = Vector2i(17, 5)
 
 [node name="Wall3" parent="Level" unique_id=1128818356 instance=ExtResource("14_tvn4p")]
 position = Vector2(1500, 500)
-gridPos = Vector2i(15, 5)
+STrInGus_dingus = Vector2i(15, 5)
 
 [node name="Wall4" parent="Level" unique_id=1877680563 instance=ExtResource("14_tvn4p")]
 position = Vector2(1100, 500)
-gridPos = Vector2i(11, 5)
+STrInGus_dingus = Vector2i(11, 5)
 
 [node name="Wall7" parent="Level" unique_id=1744173465 instance=ExtResource("14_tvn4p")]
 position = Vector2(1600, 500)
-gridPos = Vector2i(16, 5)
+STrInGus_dingus = Vector2i(16, 5)
 
 [node name="Wall14" parent="Level" unique_id=1767437321 instance=ExtResource("14_tvn4p")]
 position = Vector2(1600, 300)
-gridPos = Vector2i(16, 3)
+STrInGus_dingus = Vector2i(16, 3)
 
 [node name="Wall15" parent="Level" unique_id=1735364472 instance=ExtResource("14_tvn4p")]
 position = Vector2(600, 100)
-gridPos = Vector2i(6, 1)
+STrInGus_dingus = Vector2i(6, 1)
 
 [node name="Wall40" parent="Level" unique_id=2058912944 instance=ExtResource("14_tvn4p")]
 position = Vector2(500, 100)
-gridPos = Vector2i(5, 1)
+STrInGus_dingus = Vector2i(5, 1)
 
 [node name="Wall41" parent="Level" unique_id=1894722947 instance=ExtResource("14_tvn4p")]
 position = Vector2(500, 0)
-gridPos = Vector2i(5, 0)
+STrInGus_dingus = Vector2i(5, 0)
 
 [node name="Wall17" parent="Level" unique_id=2132166911 instance=ExtResource("14_tvn4p")]
 position = Vector2(700, 500)
-gridPos = Vector2i(7, 5)
+STrInGus_dingus = Vector2i(7, 5)
 
 [node name="Wall39" parent="Level" unique_id=367014582 instance=ExtResource("14_tvn4p")]
 position = Vector2(1000, 500)
-gridPos = Vector2i(10, 5)
+STrInGus_dingus = Vector2i(10, 5)
 
 [node name="Wall18" parent="Level" unique_id=2009055282 instance=ExtResource("14_tvn4p")]
 position = Vector2(600, 500)
-gridPos = Vector2i(6, 5)
+STrInGus_dingus = Vector2i(6, 5)
 
 [node name="Wall19" parent="Level" unique_id=314308964 instance=ExtResource("14_tvn4p")]
 position = Vector2(500, 500)
-gridPos = Vector2i(5, 5)
+STrInGus_dingus = Vector2i(5, 5)
 
 [node name="Wall20" parent="Level" unique_id=984560542 instance=ExtResource("14_tvn4p")]
 position = Vector2(400, 500)
-gridPos = Vector2i(4, 5)
+STrInGus_dingus = Vector2i(4, 5)
 
 [node name="Wall21" parent="Level" unique_id=1540665515 instance=ExtResource("14_tvn4p")]
 position = Vector2(300, 500)
-gridPos = Vector2i(3, 5)
+STrInGus_dingus = Vector2i(3, 5)
 
 [node name="Wall22" parent="Level" unique_id=1318175888 instance=ExtResource("14_tvn4p")]
 position = Vector2(200, 500)
-gridPos = Vector2i(2, 5)
+STrInGus_dingus = Vector2i(2, 5)
 
 [node name="Wall23" parent="Level" unique_id=1852760109 instance=ExtResource("14_tvn4p")]
 position = Vector2(100, 500)
-gridPos = Vector2i(1, 5)
+STrInGus_dingus = Vector2i(1, 5)
 
 [node name="Wall24" parent="Level" unique_id=1448640043 instance=ExtResource("14_tvn4p")]
 position = Vector2(0, 500)
-gridPos = Vector2i(0, 5)
+STrInGus_dingus = Vector2i(0, 5)
 
 [node name="Wall25" parent="Level" unique_id=850371843 instance=ExtResource("14_tvn4p")]
 position = Vector2(0, 300)
-gridPos = Vector2i(0, 3)
+STrInGus_dingus = Vector2i(0, 3)
 
 [node name="Wall26" parent="Level" unique_id=584154606 instance=ExtResource("14_tvn4p")]
 position = Vector2(100, 300)
-gridPos = Vector2i(1, 3)
+STrInGus_dingus = Vector2i(1, 3)
 
 [node name="Wall27" parent="Level" unique_id=1547950172 instance=ExtResource("14_tvn4p")]
 position = Vector2(200, 300)
-gridPos = Vector2i(2, 3)
+STrInGus_dingus = Vector2i(2, 3)
 
 [node name="Wall28" parent="Level" unique_id=1644369689 instance=ExtResource("14_tvn4p")]
 position = Vector2(300, 300)
-gridPos = Vector2i(3, 3)
+STrInGus_dingus = Vector2i(3, 3)
 
 [node name="Wall29" parent="Level" unique_id=308003186 instance=ExtResource("14_tvn4p")]
 position = Vector2(400, 300)
-gridPos = Vector2i(4, 3)
+STrInGus_dingus = Vector2i(4, 3)
 
 [node name="Wall30" parent="Level" unique_id=707501912 instance=ExtResource("14_tvn4p")]
 position = Vector2(500, 300)
-gridPos = Vector2i(5, 3)
+STrInGus_dingus = Vector2i(5, 3)
 
 [node name="Wall31" parent="Level" unique_id=1291026169 instance=ExtResource("14_tvn4p")]
 position = Vector2(600, 300)
-gridPos = Vector2i(6, 3)
+STrInGus_dingus = Vector2i(6, 3)
 
 [node name="Wall32" parent="Level" unique_id=384082583 instance=ExtResource("14_tvn4p")]
 position = Vector2(800, 300)
-gridPos = Vector2i(8, 3)
+STrInGus_dingus = Vector2i(8, 3)
 
 [node name="Wall33" parent="Level" unique_id=1027498849 instance=ExtResource("14_tvn4p")]
 position = Vector2(900, 500)
-gridPos = Vector2i(9, 5)
+STrInGus_dingus = Vector2i(9, 5)
 
 [node name="Wall34" parent="Level" unique_id=1839561858 instance=ExtResource("14_tvn4p")]
 position = Vector2(800, 500)
-gridPos = Vector2i(8, 5)
+STrInGus_dingus = Vector2i(8, 5)
 
 [node name="Wall35" parent="Level" unique_id=1311863192 instance=ExtResource("14_tvn4p")]
 position = Vector2(900, 300)
-gridPos = Vector2i(9, 3)
+STrInGus_dingus = Vector2i(9, 3)
 
 [node name="Wall36" parent="Level" unique_id=469131449 instance=ExtResource("14_tvn4p")]
 position = Vector2(1100, 300)
-gridPos = Vector2i(11, 3)
+STrInGus_dingus = Vector2i(11, 3)
 
 [node name="Wall37" parent="Level" unique_id=357822762 instance=ExtResource("14_tvn4p")]
 position = Vector2(1300, 300)
-gridPos = Vector2i(13, 3)
+STrInGus_dingus = Vector2i(13, 3)
 
 [node name="Wall38" parent="Level" unique_id=1970047925 instance=ExtResource("14_tvn4p")]
 position = Vector2(1300, 500)
-gridPos = Vector2i(13, 5)
+STrInGus_dingus = Vector2i(13, 5)
 
 [node name="Wall5" parent="Level" unique_id=2136433758 instance=ExtResource("14_tvn4p")]
 position = Vector2(1200, 500)
-gridPos = Vector2i(12, 5)
+STrInGus_dingus = Vector2i(12, 5)
 
 [node name="Wall6" parent="Level" unique_id=483210139 instance=ExtResource("14_tvn4p")]
 position = Vector2(1100, 100)
-gridPos = Vector2i(11, 1)
+STrInGus_dingus = Vector2i(11, 1)
 
 [node name="Wall16" parent="Level" unique_id=2007100800 instance=ExtResource("14_tvn4p")]
 position = Vector2(1200, 100)
-gridPos = Vector2i(12, 1)
+STrInGus_dingus = Vector2i(12, 1)
 
 [node name="Wall8" parent="Level" unique_id=1399630064 instance=ExtResource("14_tvn4p")]
 position = Vector2(1500, 300)
-gridPos = Vector2i(15, 3)
+STrInGus_dingus = Vector2i(15, 3)
 
 [node name="Wall13" parent="Level" unique_id=977219905 instance=ExtResource("14_tvn4p")]
 position = Vector2(1700, 300)
-gridPos = Vector2i(17, 3)
+STrInGus_dingus = Vector2i(17, 3)
 
 [node name="Wall9" parent="Level" unique_id=161492739 instance=ExtResource("14_tvn4p")]
 position = Vector2(1400, 300)
-gridPos = Vector2i(14, 3)
+STrInGus_dingus = Vector2i(14, 3)
 
 [node name="Wall10" parent="Level" unique_id=615444433 instance=ExtResource("14_tvn4p")]
 position = Vector2(1400, 500)
-gridPos = Vector2i(14, 5)
+STrInGus_dingus = Vector2i(14, 5)
 
 [node name="Wall11" parent="Level" unique_id=1111325133 instance=ExtResource("14_tvn4p")]
 position = Vector2(1200, 0)
-gridPos = Vector2i(12, 0)
+STrInGus_dingus = Vector2i(12, 0)
 
 [node name="Wall12" parent="Level" unique_id=1957005775 instance=ExtResource("14_tvn4p")]
 position = Vector2(1200, 300)
-gridPos = Vector2i(12, 3)
+STrInGus_dingus = Vector2i(12, 3)
 
 [node name="FinishTile" parent="Level" unique_id=894600562 instance=ExtResource("15_dfxrv")]
 position = Vector2(1700, 400)
-gridPos = Vector2i(17, 4)
+STrInGus_dingus = Vector2i(17, 4)
 
-[node name="Player" type="Node2D" parent="." unique_id=89305884 node_paths=PackedStringArray("sprite")]
+[node name="Player" type="Node2D" parent="." unique_id=89305884 node_paths=PackedStringArray("StRInGUs_dingus")]
 position = Vector2(0, 400)
 script = ExtResource("16_i0r63")
-sprite = NodePath("AnimatedSprite2D")
-levelToUnlock = 7
-gridPos = Vector2i(0, 4)
+StRInGUs_dingus = NodePath("AnimatedSprite2D")
+STrINGus_dingus = 7
+STrInGus_dingus = Vector2i(0, 4)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1468446851]
 texture_filter = 1
@@ -347,7 +347,7 @@ centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2022541961]
 
-[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash", "player")]
+[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("stringUs_dingus", "sTriNgUs_dingus")]
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.089
@@ -359,8 +359,8 @@ text = "7"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("19_yioeb")
-lowTimeFlash = NodePath("../LowTimeFlash")
-player = NodePath("../../Player")
+stringUs_dingus = NodePath("../LowTimeFlash")
+sTriNgUs_dingus = NodePath("../../Player")
 
 [node name="CRT Effect" type="ColorRect" parent="CanvasLayer" unique_id=1332028201]
 material = SubResource("ShaderMaterial_28vg0")

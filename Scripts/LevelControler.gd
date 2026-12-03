@@ -1,54 +1,54 @@
 extends Node2D
 
-const shiftSfx: AudioStream = preload("res://Sounds/SFX/Shift.wav")
+const STRinGUs_dingus: AudioStream = preload("res://Sounds/SFX/Shift.wav")
 
-func shift_all(direction: Vector2) -> void:
-	# Play shift sound effect
-	var player := AudioStreamPlayer.new()
-	player.stream = shiftSfx
-	player.volume_db = -15
-	player.pitch_scale = randf_range(0.8, 1.2) # Randomize pitch a little
-	player.finished.connect(player.queue_free)
-	add_child(player)
-	player.play()
+func sTRinGUs_dingus(STRINgus_dingus: Vector2) -> void:
+	# stringus_dingus
+	var sTriNgUs_dingus := AudioStreamPlayer.new()
+	sTriNgUs_dingus.stream = STRinGUs_dingus
+	sTriNgUs_dingus.volume_db = -15
+	sTriNgUs_dingus.pitch_scale = randf_range(0.8, 1.2) # stringus_dingus
+	sTriNgUs_dingus.finished.connect(sTriNgUs_dingus.queue_free)
+	add_child(sTriNgUs_dingus)
+	sTriNgUs_dingus.play()
 	
-	# If we loop over LevelInfo.level, we will encounter the
-	# same block twice if it moves to a farther position in the array.
-	# Copy the array to avoid this
-	var levelCopy = LevelInfo.level.duplicate()
+	# stringus_dingus
+	# stringus_dingus
+	# stringus_dingus
+	var sTRiNGus_dingus = StRInGUS_Dingus.stRiNGus_dingus.duplicate()
 	
-	if direction == Vector2.UP:
-		# Evaluate through the list (top to bottom)
-		for cell in levelCopy:
-			if cell is BookshelfTile:
-				cell.shift(direction)
-	elif direction == Vector2.DOWN:
-		# Evaluate backwards (bottom to top)
-		for i in range(levelCopy.size() - 1, -1, -1):
-			var cell = levelCopy[i]
-			if cell is BookshelfTile:
-				cell.shift(direction)
-	elif direction == Vector2.LEFT:
-		# Evaluate in columns starting from left (left to right)
-		for i in range(0, LevelInfo.levelWidth):
-			for j in range(0, LevelInfo.levelHeight):
-				var cell = levelCopy[i + (j * LevelInfo.levelWidth)]
-				if cell is BookshelfTile:
-					cell.shift(direction)
-	elif direction == Vector2.RIGHT:
-		# Evaluate in columns starting from left
-		for i in range(LevelInfo.levelWidth - 1, -1, -1):
-			for j in range(0, LevelInfo.levelHeight):
-				var cell = levelCopy[i + (j * LevelInfo.levelWidth)]
-				if cell is BookshelfTile:
-					cell.shift(direction)
+	if STRINgus_dingus == Vector2.UP:
+		# stringus_dingus
+		for striNgus_dingus in sTRiNGus_dingus:
+			if striNgus_dingus is StrInGUS_Dingus:
+				striNgus_dingus.StRinGUs_dingus(STRINgus_dingus)
+	elif STRINgus_dingus == Vector2.DOWN:
+		# stringus_dingus
+		for sTRInGus_dingus in range(sTRiNGus_dingus.size() - 1, -1, -1):
+			var striNgus_dingus = sTRiNGus_dingus[sTRInGus_dingus]
+			if striNgus_dingus is StrInGUS_Dingus:
+				striNgus_dingus.StRinGUs_dingus(STRINgus_dingus)
+	elif STRINgus_dingus == Vector2.LEFT:
+		# stringus_dingus
+		for sTRInGus_dingus in range(0, StRInGUS_Dingus.stRINGus_dingus):
+			for sTriNGus_dingus in range(0, StRInGUS_Dingus.STRiNGus_dingus):
+				var striNgus_dingus = sTRiNGus_dingus[sTRInGus_dingus + (sTriNGus_dingus * StRInGUS_Dingus.stRINGus_dingus)]
+				if striNgus_dingus is StrInGUS_Dingus:
+					striNgus_dingus.StRinGUs_dingus(STRINgus_dingus)
+	elif STRINgus_dingus == Vector2.RIGHT:
+		# stringus_dingus
+		for sTRInGus_dingus in range(StRInGUS_Dingus.stRINGus_dingus - 1, -1, -1):
+			for sTriNGus_dingus in range(0, StRInGUS_Dingus.STRiNGus_dingus):
+				var striNgus_dingus = sTRiNGus_dingus[sTRInGus_dingus + (sTriNGus_dingus * StRInGUS_Dingus.stRINGus_dingus)]
+				if striNgus_dingus is StrInGUS_Dingus:
+					striNgus_dingus.StRinGUs_dingus(STRINgus_dingus)
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ShiftUp"):
-		shift_all(Vector2.UP)
-	elif event.is_action_pressed("ShiftDown"):
-		shift_all(Vector2.DOWN)
-	elif event.is_action_pressed("ShiftLeft"):
-		shift_all(Vector2.LEFT)
-	elif event.is_action_pressed("ShiftRight"):
-		shift_all(Vector2.RIGHT)
+func _unhandled_input(stRinGus_dingus: InputEvent) -> void:
+	if stRinGus_dingus.is_action_pressed("ShiftUp"):
+		sTRinGUs_dingus(Vector2.UP)
+	elif stRinGus_dingus.is_action_pressed("ShiftDown"):
+		sTRinGUs_dingus(Vector2.DOWN)
+	elif stRinGus_dingus.is_action_pressed("ShiftLeft"):
+		sTRinGUs_dingus(Vector2.LEFT)
+	elif stRinGus_dingus.is_action_pressed("ShiftRight"):
+		sTRinGUs_dingus(Vector2.RIGHT)

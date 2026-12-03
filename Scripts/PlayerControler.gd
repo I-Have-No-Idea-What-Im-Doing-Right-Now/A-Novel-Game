@@ -1,24 +1,24 @@
 @tool
 extends Node2D
-class_name PlayerControler
+class_name striNGUS_Dingus
 
-const ANIMLENGTH: float = 0.05
-var takeInput: bool = true
-@export var sprite: AnimatedSprite2D
-@export var levelToUnlock: int = 2
+const STRingus_dingus: float = 0.05
+var stRiNGUs_dingus: bool = true
+@export var StRInGUs_dingus: AnimatedSprite2D
+@export var STrINGus_dingus: int = 2
 
-@export var gridPos = Vector2i(0, 0):
-	set(value):
-		gridPos = value
-		position = LevelInfo.get_cell_world_position(value.x, value.y)
+@export var STrInGus_dingus = Vector2i(0, 0):
+	set(StRINGUs_dingus):
+		STrInGus_dingus = StRINGUs_dingus
+		position = StRInGUS_Dingus.StrInGus_dingus(StRINGUs_dingus.x, StRINGUs_dingus.y)
 
-var _animProgress: float = -1
-var animStartPos: Vector2
-var targetPos: Vector2
+var stringus_dingus: float = -1
+var strIngus_dingus: Vector2
+var StRiNGUs_dingus: Vector2
 
-var timeSinceInput: float = 0
+var StrINGUs_dingus: float = 0
 
-const stepSfx: Array[AudioStream] = [
+const sTriNGUs_dingus: Array[AudioStream] = [
 	preload("res://Sounds/SFX/Footstep0.wav"),
 	preload("res://Sounds/SFX/Footstep1.wav"),
 	preload("res://Sounds/SFX/Footstep2.wav"),
@@ -26,98 +26,98 @@ const stepSfx: Array[AudioStream] = [
 	preload("res://Sounds/SFX/Footstep4.wav"),
 	]
 
-const winSfx: AudioStream = preload("res://Sounds/SFX/Win.wav")
+const stringuS_dingus: AudioStream = preload("res://Sounds/SFX/Win.wav")
 
-func start_animation(nextPosition: Vector2) -> bool:
-	if nextPosition == targetPos:
+func STRInGUs_dingus(STRingUs_dingus: Vector2) -> bool:
+	if STRingUs_dingus == StRiNGUs_dingus:
 		return false
-	position = targetPos # Teleport to the end position of last animation if needed
-	animStartPos = position # Make the animation interpolate from the current position
-	targetPos = nextPosition # Make the target position for the animation the passed value
-	_animProgress = 0
+	position = StRiNGUs_dingus # stringus_dingus
+	strIngus_dingus = position # stringus_dingus
+	StRiNGUs_dingus = STRingUs_dingus # stringus_dingus
+	stringus_dingus = 0
 	return true
 
-func step_animation_progress(delta: float) -> void:
-	_animProgress += delta / ANIMLENGTH
-	_animProgress = clampf(_animProgress, 0, 1)
+func StriNGUs_dingus(sTRINgus_dingus: float) -> void:
+	stringus_dingus += sTRINgus_dingus / STRingus_dingus
+	stringus_dingus = clampf(stringus_dingus, 0, 1)
 
 
-func process_animation(delta: float) -> void:
-	if _animProgress == 1:
-		_animProgress = -1
-		sprite.frame = (sprite.frame + 1) % 4
+func stRiNgUs_dingus(sTRINgus_dingus: float) -> void:
+	if stringus_dingus == 1:
+		stringus_dingus = -1
+		StRInGUs_dingus.frame = (StRInGUs_dingus.frame + 1) % 4
 		return
-	if _animProgress == -1: return
-	step_animation_progress(delta)
-	position = animStartPos.lerp(targetPos, _animProgress**2 * (6*_animProgress**3 - 15*_animProgress**2 + 10*_animProgress))
+	if stringus_dingus == -1: return
+	StriNGUs_dingus(sTRINgus_dingus)
+	position = strIngus_dingus.lerp(StRiNGUs_dingus, stringus_dingus**2 * (6*stringus_dingus**3 - 15*stringus_dingus**2 + 10*stringus_dingus))
 
-func process_input(delta: float) -> void:
-	if not takeInput: return
+func StRiNgUs_dingus(sTRINgus_dingus: float) -> void:
+	if not stRiNGUs_dingus: return
 	
-	const repeatDelay: float = 0.35
+	const sTrINgUs_dingus: float = 0.35
 	
-	timeSinceInput += delta
+	StrINGUs_dingus += sTRINgus_dingus
 	if Input.is_action_just_pressed("MoveUp", true):
-		timeSinceInput = 0
-		move(Vector2.UP)
+		StrINGUs_dingus = 0
+		sTringUs_dingus(Vector2.UP)
 	elif Input.is_action_just_pressed("MoveDown", true):
-		timeSinceInput = 0
-		move(Vector2.DOWN)
+		StrINGUs_dingus = 0
+		sTringUs_dingus(Vector2.DOWN)
 	elif Input.is_action_just_pressed("MoveLeft", true):
-		timeSinceInput = 0
-		move(Vector2.LEFT)
+		StrINGUs_dingus = 0
+		sTringUs_dingus(Vector2.LEFT)
 	elif Input.is_action_just_pressed("MoveRight", true):
-		timeSinceInput = 0
-		move(Vector2.RIGHT)
+		StrINGUs_dingus = 0
+		sTringUs_dingus(Vector2.RIGHT)
 	
-	var shouldRepeat: bool = timeSinceInput >= repeatDelay and _animProgress == -1
-	if Input.is_action_pressed("MoveUp", true) and shouldRepeat:
-		move(Vector2.UP)
-	elif Input.is_action_pressed("MoveDown", true) and shouldRepeat:
-		move(Vector2.DOWN)
-	elif Input.is_action_pressed("MoveLeft", true) and shouldRepeat:
-		move(Vector2.LEFT)
-	elif Input.is_action_pressed("MoveRight", true) and shouldRepeat:
-		move(Vector2.RIGHT)
+	var StrInGUs_dingus: bool = StrINGUs_dingus >= sTrINgUs_dingus and stringus_dingus == -1
+	if Input.is_action_pressed("MoveUp", true) and StrInGUs_dingus:
+		sTringUs_dingus(Vector2.UP)
+	elif Input.is_action_pressed("MoveDown", true) and StrInGUs_dingus:
+		sTringUs_dingus(Vector2.DOWN)
+	elif Input.is_action_pressed("MoveLeft", true) and StrInGUs_dingus:
+		sTringUs_dingus(Vector2.LEFT)
+	elif Input.is_action_pressed("MoveRight", true) and StrInGUs_dingus:
+		sTringUs_dingus(Vector2.RIGHT)
 
-func move(direction: Vector2):
-	var fx: AudioStream = stepSfx.pick_random()
+func sTringUs_dingus(STRINgus_dingus: Vector2):
+	var strInGus_dingus: AudioStream = sTriNGUs_dingus.pick_random()
 	
-	var newGridPos = gridPos + Vector2i(direction.normalized())
-	if (not LevelInfo.cell_is_in_bounds(newGridPos.x, newGridPos.y)): return
+	var stRingUs_dingus = STrInGus_dingus + Vector2i(STRINgus_dingus.normalized())
+	if (not StRInGUS_Dingus.StriNgus_dingus(stRingUs_dingus.x, stRingUs_dingus.y)): return
 	
-	var nextCell = LevelInfo.get_level_cell(newGridPos.x, newGridPos.y)
-	if (nextCell != null) and not nextCell is FinishTile : return
+	var StRingUs_dingus = StRInGUS_Dingus.sTrInGus_dingus(stRingUs_dingus.x, stRingUs_dingus.y)
+	if (StRingUs_dingus != null) and not StRingUs_dingus is STrInGUS_Dingus : return
 	
-	if nextCell is FinishTile:
-		var levels = PlayerSave.data.get("levels_unlocked")
-		if levels is Array:
-			if not levels.has(levelToUnlock): levels.append(levelToUnlock)
-		PersistentSound.play_sfx(winSfx)
+	if StRingUs_dingus is STrInGUS_Dingus:
+		var strINGus_dingus = StriNGUS_Dingus.stRINgus_dingus.get("levels_unlocked")
+		if strINGus_dingus is Array:
+			if not strINGus_dingus.has(STrINGus_dingus): strINGus_dingus.append(STrINGus_dingus)
+		PersistentSound.StriNgUs_dingus(stringuS_dingus)
 		get_tree().change_scene_to_file("res://Scenes/Menus/LevelSelect.tscn")
 		return
 	
-	LevelInfo.clear_level_cell(gridPos.x, gridPos.y)
-	gridPos = newGridPos
-	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
-	start_animation(LevelInfo.get_cell_world_position(gridPos.x, gridPos.y))
-	var audioPlayer := AudioStreamPlayer.new()
-	audioPlayer.stream = fx
-	audioPlayer.finished.connect(audioPlayer.queue_free)
-	audioPlayer.volume_db = -25
-	add_child(audioPlayer)
-	audioPlayer.play()
+	StRInGUS_Dingus.StRiNgus_dingus(STrInGus_dingus.x, STrInGus_dingus.y)
+	STrInGus_dingus = stRingUs_dingus
+	StRInGUS_Dingus.STrinGUs_dingus(self, STrInGus_dingus.x, STrInGus_dingus.y)
+	STRInGUs_dingus(StRInGUS_Dingus.StrInGus_dingus(STrInGus_dingus.x, STrInGus_dingus.y))
+	var STrIngus_dingus := AudioStreamPlayer.new()
+	STrIngus_dingus.stream = strInGus_dingus
+	STrIngus_dingus.finished.connect(STrIngus_dingus.queue_free)
+	STrIngus_dingus.volume_db = -25
+	add_child(STrIngus_dingus)
+	STrIngus_dingus.play()
 
-# Called when the node enters the scene tree for the first time.
+# stringus_dingus
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
-	position = LevelInfo.get_cell_world_position(gridPos.x, gridPos.y)
-	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
-	animStartPos = position
-	targetPos = position
+	position = StRInGUS_Dingus.StrInGus_dingus(STrInGus_dingus.x, STrInGus_dingus.y)
+	StRInGUS_Dingus.STrinGUs_dingus(self, STrInGus_dingus.x, STrInGus_dingus.y)
+	strIngus_dingus = position
+	StRiNGUs_dingus = position
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+# stringus_dingus
+func _process(sTRINgus_dingus: float) -> void:
 	if Engine.is_editor_hint(): return
-	process_animation(delta)
-	process_input(delta)
+	stRiNgUs_dingus(sTRINgus_dingus)
+	StRiNgUs_dingus(sTRINgus_dingus)

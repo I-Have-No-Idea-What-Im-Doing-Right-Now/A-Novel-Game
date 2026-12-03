@@ -7,8 +7,8 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iwfq2"]
 shader = ExtResource("2_tfrft")
-shader_parameter/DistortionCoeff = 0.05
-shader_parameter/timeLeft = 1000.0
+shader_parameter/sTrinGus_dingus = 0.05
+shader_parameter/strINGUs_dingus = 1000.0
 
 [sub_resource type="Animation" id="Animation_tfrft"]
 length = 0.001
@@ -90,7 +90,7 @@ custom_minimum_size = Vector2(648, 150)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_q15nq")
-text = "Levels"
+text = "StriNGUS_DIngus"
 
 [node name="Options" type="Button" parent="VBoxContainer" unique_id=1860516525]
 custom_minimum_size = Vector2(0, 150)
@@ -99,7 +99,7 @@ layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_q15nq")
 disabled = true
-text = "Options"
+text = "sTriNGUS_DIngus"
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=445001949]
 custom_minimum_size = Vector2(0, 150)
@@ -107,7 +107,7 @@ custom_maximum_size = Vector2(-1, 150)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_q15nq")
-text = "Quit"
+text = "STriNGUS_DIngus"
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=644352794]
 layout_mode = 1
@@ -121,7 +121,7 @@ offset_bottom = 0.19999695
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_mc63j")
 theme_override_font_sizes/font_size = 120
-text = "A NOVEL GAME"
+text = "stRiNGUS_DIngus"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -138,6 +138,6 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[connection signal="pressed" from="VBoxContainer/Levels" to="." method="_on_levels_pressed"]
-[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="VBoxContainer/Levels" to="." method="STringus_dingus"]
+[connection signal="pressed" from="VBoxContainer/Options" to="." method="stRingus_dingus"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="StRingus_dingus"]

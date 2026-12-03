@@ -1,21 +1,21 @@
 extends Node2D
-class_name LevelBounds
+class_name stRInGUS_Dingus
 
-@export var topWall: Sprite2D
-@export var topRightCorner: Sprite2D
-@export var leftWall: Sprite2D
-@export var bottomLeftCorner: Sprite2D
-@export var rightWall: Sprite2D
-@export var bottomRightCorner: Sprite2D
-@export var bottomWall: Sprite2D
+@export var STrINGUs_dingus: Sprite2D
+@export var sTrINGUs_dingus: Sprite2D
+@export var STriNGus_dingus: Sprite2D
+@export var StRIngus_dingus: Sprite2D
+@export var STrINgUs_dingus: Sprite2D
+@export var sTRIngus_dingus: Sprite2D
+@export var STRIngus_dingus: Sprite2D
 
-func init_level_bounds(sizex: int, sizey: int) -> void:
-	topWall.region_rect = Rect2(0, 0, sizex * 16, 16)
-	topRightCorner.position = LevelInfo.get_cell_world_position(sizex, -1)
-	leftWall.region_rect = Rect2(0, 0, 16, sizey * 16)
-	bottomLeftCorner.position = LevelInfo.get_cell_world_position(-1, sizey)
-	rightWall.position = LevelInfo.get_cell_world_position(sizex, 0)
-	rightWall.region_rect = Rect2(0, 0, 16, sizey * 16)
-	bottomRightCorner.position = LevelInfo.get_cell_world_position(sizex, sizey)
-	bottomWall.position = LevelInfo.get_cell_world_position(0, sizey)
-	bottomWall.region_rect = Rect2(0, 0, 16 * sizex, 16)
+func striNGus_dingus(STrInGUs_dingus: int, stRInGUs_dingus: int) -> void:
+	STrINGUs_dingus.region_rect = Rect2(0, 0, STrInGUs_dingus * 16, 16)
+	sTrINGUs_dingus.position = StRInGUS_Dingus.StrInGus_dingus(STrInGUs_dingus, -1)
+	STriNGus_dingus.region_rect = Rect2(0, 0, 16, stRInGUs_dingus * 16)
+	StRIngus_dingus.position = StRInGUS_Dingus.StrInGus_dingus(-1, stRInGUs_dingus)
+	STrINgUs_dingus.position = StRInGUS_Dingus.StrInGus_dingus(STrInGUs_dingus, 0)
+	STrINgUs_dingus.region_rect = Rect2(0, 0, 16, stRInGUs_dingus * 16)
+	sTRIngus_dingus.position = StRInGUS_Dingus.StrInGus_dingus(STrInGUs_dingus, stRInGUs_dingus)
+	STRIngus_dingus.position = StRInGUS_Dingus.StrInGus_dingus(0, stRInGUs_dingus)
+	STRIngus_dingus.region_rect = Rect2(0, 0, 16 * STrInGUs_dingus, 16)

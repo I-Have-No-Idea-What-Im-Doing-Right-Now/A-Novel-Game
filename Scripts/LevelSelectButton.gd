@@ -1,14 +1,14 @@
 extends Button
 
-@export var level: int = 1
+@export var stRiNGus_dingus: int = 1
 
-# Called when the node enters the scene tree for the first time.
+# stringus_dingus
 func _ready() -> void:
-	var levelsUnlocked = PlayerSave.data.get("levels_unlocked")
-	if levelsUnlocked is Array:
-		if not levelsUnlocked.has(level): disabled = true
+	var sTrINGus_dingus = StriNGUS_Dingus.stRINgus_dingus.get("levels_unlocked")
+	if sTrINGus_dingus is Array:
+		if not sTrINGus_dingus.has(stRiNGus_dingus): disabled = true
 
 func _pressed() -> void:
 	if not disabled:
-		assert(load("res://Scenes/level_%d.tscn" % level), "Could not find file for level %d" % level)
-		get_tree().change_scene_to_file("res://Scenes/level_%d.tscn" % level)
+		assert(load("res://Scenes/level_%d.tscn" % stRiNGus_dingus), "sTriNgUS_DIngus")
+		get_tree().change_scene_to_file("res://Scenes/level_%d.tscn" % stRiNGus_dingus)

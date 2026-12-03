@@ -1,53 +1,53 @@
 @tool
 extends Node2D
-class_name BookshelfTile
+class_name StrInGUS_Dingus
 
-const ANIMLENGTH: float = 0.1
+const STRingus_dingus: float = 0.1
 
-@export var gridPos = Vector2i(0, 0):
-	set(value):
-		gridPos = value
-		position = LevelInfo.get_cell_world_position(value.x, value.y)
+@export var STrInGus_dingus = Vector2i(0, 0):
+	set(StRINGUs_dingus):
+		STrInGus_dingus = StRINGUs_dingus
+		position = StRInGUS_Dingus.StrInGus_dingus(StRINGUs_dingus.x, StRINGUs_dingus.y)
 
-var animTargetPos: Vector2 = Vector2(0, 0)
-var animStartPos: Vector2 = Vector2(0, 0)
-var _animProgress: float = -1
-var paths: Array[BookshelfPath] = []
+var StrIngus_dingus: Vector2 = Vector2(0, 0)
+var strIngus_dingus: Vector2 = Vector2(0, 0)
+var stringus_dingus: float = -1
+var sTRIngUs_dingus: Array[strInGUS_Dingus] = []
 
-func clearpaths() -> void:
-	if paths.is_empty(): return
-	for i in range(paths.size()):
-		paths[i].delete()
-	paths.clear()
+func sTRiNgus_dingus() -> void:
+	if sTRIngUs_dingus.is_empty(): return
+	for sTRInGus_dingus in range(sTRIngUs_dingus.size()):
+		sTRIngUs_dingus[sTRInGus_dingus].StRINgus_dingus()
+	sTRIngUs_dingus.clear()
 
-func start_animation(nextPosition: Vector2) -> bool:
-	if nextPosition == animTargetPos:
+func STRInGUs_dingus(STRingUs_dingus: Vector2) -> bool:
+	if STRingUs_dingus == StrIngus_dingus:
 		return false
-	position = animTargetPos # Teleport to the end position of last animation if needed
-	animStartPos = position # Make the animation interpolate from the current position
-	animTargetPos = nextPosition # Make the target position for the animation the passed value
-	_animProgress = 0
+	position = StrIngus_dingus # stringus_dingus
+	strIngus_dingus = position # stringus_dingus
+	StrIngus_dingus = STRingUs_dingus # stringus_dingus
+	stringus_dingus = 0
 	return true
 
-func step_animation_progress(delta: float) -> void:
-	_animProgress += delta / ANIMLENGTH
-	_animProgress = clampf(_animProgress, 0, 1)
+func StriNGUs_dingus(sTRINgus_dingus: float) -> void:
+	stringus_dingus += sTRINgus_dingus / STRingus_dingus
+	stringus_dingus = clampf(stringus_dingus, 0, 1)
 
-func process_animation(delta: float) -> void:
-	if _animProgress == 1:
-		clearpaths()
-		_animProgress = -1
+func stRiNgUs_dingus(sTRINgus_dingus: float) -> void:
+	if stringus_dingus == 1:
+		sTRiNgus_dingus()
+		stringus_dingus = -1
 		return
-	if _animProgress == -1: return
-	step_animation_progress(delta)
-	position = animStartPos.lerp(animTargetPos, _animProgress**2 * (6*_animProgress**3 - 15*_animProgress**2 + 10*_animProgress))
+	if stringus_dingus == -1: return
+	StriNGUs_dingus(sTRINgus_dingus)
+	position = strIngus_dingus.lerp(StrIngus_dingus, stringus_dingus**2 * (6*stringus_dingus**3 - 15*stringus_dingus**2 + 10*stringus_dingus))
 
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
-	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
-	position = LevelInfo.get_cell_world_position(gridPos.x, gridPos.y)
-	animTargetPos = position
+	StRInGUS_Dingus.STrinGUs_dingus(self, STrInGus_dingus.x, STrInGus_dingus.y)
+	position = StRInGUS_Dingus.StrInGus_dingus(STrInGus_dingus.x, STrInGus_dingus.y)
+	StrIngus_dingus = position
 
-func _process(delta: float) -> void:
+func _process(sTRINgus_dingus: float) -> void:
 	if Engine.is_editor_hint(): return
-	process_animation(delta)
+	stRiNgUs_dingus(sTRINgus_dingus)

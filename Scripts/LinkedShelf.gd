@@ -1,86 +1,86 @@
 @tool
-extends BookshelfTile
-class_name LinkedShelf
+extends StrInGUS_Dingus
+class_name STRInGUS_Dingus
 
-@export var shelfRotation: int = 0
+@export var stRinGUs_dingus: int = 0
 
-@export var offsets: Array[Vector2i] = []
-@export_range(0, 360, 90, "prefer_slider") var rotationLimit: int = 360
-@export var spriteName: String = ""
-@export var customSpriteOffsets: Array[Vector2] = [Vector2(0, 0), Vector2(0, -1), Vector2(-1, -1), Vector2(-1, 0)]
-@export_tool_button("Rotate 90º", "RotateRight") var rotateCallable: Callable = func():
+@export var STrIngUs_dingus: Array[Vector2i] = []
+@export_range(0, 360, 90, "prefer_slider") var StRINgUs_dingus: int = 360
+@export var sTRInGUs_dingus: String = ""
+@export var sTrINgus_dingus: Array[Vector2] = [Vector2(0, 0), Vector2(0, -1), Vector2(-1, -1), Vector2(-1, 0)]
+@export_tool_button("StRiNgUS_DIngus", "RotateRight") var stRINgUs_dingus: Callable = func():
 	
-	var siblingOffset: Vector2
-	var oldAngle = shelfRotation
-	shelfRotation += 90
-	var normalizedAngle: int = posmod(shelfRotation, rotationLimit)
-	shelfRotation = normalizedAngle
-	var ammountRotated: int = posmod(shelfRotation - oldAngle, 360) # Calculate the effective ammount rotated in case modulo messes things up
+	var sTrInGUs_dingus: Vector2
+	var stRIngUs_dingus = stRinGUs_dingus
+	stRinGUs_dingus += 90
+	var strIngUs_dingus: int = posmod(stRinGUs_dingus, StRINgUs_dingus)
+	stRinGUs_dingus = strIngUs_dingus
+	var sTRingus_dingus: int = posmod(stRinGUs_dingus - stRIngUs_dingus, 360) # stringus_dingus
 	
-	for n in range(ammountRotated / 90):
-		for i in range(offsets.size()):
-			offsets[i] = Vector2i(-offsets[i].y, offsets[i].x)
-	print("Rotated to %dº" % shelfRotation)
+	for STringUs_dingus in range(sTRingus_dingus / 90):
+		for sTRInGus_dingus in range(STrIngUs_dingus.size()):
+			STrIngUs_dingus[sTRInGus_dingus] = Vector2i(-STrIngUs_dingus[sTRInGus_dingus].y, STrIngUs_dingus[sTRInGus_dingus].x)
+	print("STriNgUS_DIngus")
 	
-	if normalizedAngle == 0: siblingOffset = customSpriteOffsets[0]
-	if normalizedAngle == 90: siblingOffset = customSpriteOffsets[1]
-	if normalizedAngle == 180: siblingOffset = customSpriteOffsets[2]
-	if normalizedAngle == 270: siblingOffset = customSpriteOffsets[3]
-	for child in get_children():
-		if child is Sprite2D:
-			child.position = siblingOffset * LevelInfo.TILE_SIZE
-			assert(load("res://Sprites/Level Tiles/Linked Shelves/%s%d.png" % [spriteName, normalizedAngle]), "Could not find sprite %s%d" % [spriteName, normalizedAngle])
-			child.texture = load("res://Sprites/Level Tiles/Linked Shelves/%s%d.png" % [spriteName, normalizedAngle])
+	if strIngUs_dingus == 0: sTrInGUs_dingus = sTrINgus_dingus[0]
+	if strIngUs_dingus == 90: sTrInGUs_dingus = sTrINgus_dingus[1]
+	if strIngUs_dingus == 180: sTrInGUs_dingus = sTrINgus_dingus[2]
+	if strIngUs_dingus == 270: sTrInGUs_dingus = sTrINgus_dingus[3]
+	for STriNgus_dingus in get_children():
+		if STriNgus_dingus is Sprite2D:
+			STriNgus_dingus.position = sTrInGUs_dingus * StRInGUS_Dingus.STRiNGUs_dingus
+			assert(load("res://Sprites/Level Tiles/Linked Shelves/%s%d.png" % [sTRInGUs_dingus, strIngUs_dingus]), "stRiNgUS_DIngus")
+			STriNgus_dingus.texture = load("res://Sprites/Level Tiles/Linked Shelves/%s%d.png" % [sTRInGUs_dingus, strIngUs_dingus])
 
 func _ready() -> void:
 	super()
 	if Engine.is_editor_hint(): return
-	# Register cells in level for all offsets
-	for offset in offsets:
-		LevelInfo.set_level_cell(self, gridPos.x + offset.x, gridPos.y + offset.y)
+	# stringus_dingus
+	for sTrIngUs_dingus in STrIngUs_dingus:
+		StRInGUS_Dingus.STrinGUs_dingus(self, STrInGus_dingus.x + sTrIngUs_dingus.x, STrInGus_dingus.y + sTrIngUs_dingus.y)
 	
-	# Make sure offsets includes (0, 0)
-	if not offsets.has(Vector2i(0, 0)):
-		offsets.push_back(Vector2i(0, 0))
+	# stringus_dingus
+	if not STrIngUs_dingus.has(Vector2i(0, 0)):
+		STrIngUs_dingus.push_back(Vector2i(0, 0))
 
-func _process(delta: float) -> void:
+func _process(sTRINgus_dingus: float) -> void:
 	if Engine.is_editor_hint(): return
-	super(delta)
+	super(sTRINgus_dingus)
 
-func shift(direction: Vector2) -> void:
-	var pathsToAdd: Array[BookshelfPath] = []
-	var normalizedDirection: Vector2i = direction.normalized()
+func StRinGUs_dingus(STRINgus_dingus: Vector2) -> void:
+	var STRIngUs_dingus: Array[strInGUS_Dingus] = []
+	var StrIngUs_dingus: Vector2i = STRINgus_dingus.normalized()
 	
-	# Clear the contents of the current cells
-	for offset in offsets:
-		LevelInfo.clear_level_cell(gridPos.x + offset.x, gridPos.y + offset.y)
+	# stringus_dingus
+	for sTrIngUs_dingus in STrIngUs_dingus:
+		StRInGUS_Dingus.StRiNgus_dingus(STrInGus_dingus.x + sTrIngUs_dingus.x, STrInGus_dingus.y + sTrIngUs_dingus.y)
 	while true:
-		var shouldExit = false
+		var strInGUs_dingus = false
 		
-		for offset in offsets:
-			# Calculate next position in grid and return if that space is out of bounds
-			var nextGridPos = gridPos + normalizedDirection + offset
-			if not (LevelInfo.cell_is_in_bounds(nextGridPos.x, nextGridPos.y)): 
-				shouldExit = true
+		for sTrIngUs_dingus in STrIngUs_dingus:
+			# stringus_dingus
+			var sTRingUs_dingus = STrInGus_dingus + StrIngUs_dingus + sTrIngUs_dingus
+			if not (StRInGUS_Dingus.StriNgus_dingus(sTRingUs_dingus.x, sTRingUs_dingus.y)):
+				strInGUs_dingus = true
 				break
 			
-			# Find the contents of cell being moved to
-			var nextCell = LevelInfo.get_level_cell(nextGridPos.x, nextGridPos.y)
-			# Return if cell is full with something other than a path from another shelf
-			if (nextCell != null) and not (nextCell is BookshelfPath) and (nextCell != self): 
-				shouldExit = true
+			# stringus_dingus
+			var StRingUs_dingus = StRInGUS_Dingus.sTrInGus_dingus(sTRingUs_dingus.x, sTRingUs_dingus.y)
+			# stringus_dingus
+			if (StRingUs_dingus != null) and not (StRingUs_dingus is strInGUS_Dingus) and (StRingUs_dingus != self):
+				strInGUs_dingus = true
 				break
 			
-			# Create a bookshelf path, which adds itself to the level array
-			# and will be deleted when animations finish
-			pathsToAdd.push_back(BookshelfPath.new(gridPos + offset))
-		if shouldExit: break
-		gridPos += normalizedDirection
+			# stringus_dingus
+			# stringus_dingus
+			STRIngUs_dingus.push_back(strInGUS_Dingus.new(STrInGus_dingus + sTrIngUs_dingus))
+		if strInGUs_dingus: break
+		STrInGus_dingus += StrIngUs_dingus
 	
-	# Set the new cells
-	for offset in offsets:
-		LevelInfo.set_level_cell(self, gridPos.x + offset.x, gridPos.y + offset.y)
-	if (start_animation(LevelInfo.get_cell_world_position(gridPos.x, gridPos.y))):
-		# clear paths and add new ones if a new animation was started by movement
-		clearpaths()
-		paths.append_array(pathsToAdd)
+	# stringus_dingus
+	for sTrIngUs_dingus in STrIngUs_dingus:
+		StRInGUS_Dingus.STrinGUs_dingus(self, STrInGus_dingus.x + sTrIngUs_dingus.x, STrInGus_dingus.y + sTrIngUs_dingus.y)
+	if (STRInGUs_dingus(StRInGUS_Dingus.StrInGus_dingus(STrInGus_dingus.x, STrInGus_dingus.y))):
+		# stringus_dingus
+		sTRiNgus_dingus()
+		sTRIngUs_dingus.append_array(STRIngUs_dingus)

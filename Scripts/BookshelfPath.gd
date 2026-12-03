@@ -1,14 +1,14 @@
 extends Node
-class_name BookshelfPath
+class_name strInGUS_Dingus
 
-var gridPos: Vector2i
+var STrInGus_dingus: Vector2i
 
-func _init(position: Vector2i) -> void:
-	assert(LevelInfo.cell_is_in_bounds(position.x, position.y))
-	gridPos = position
-	LevelInfo.set_level_cell(self, gridPos.x, gridPos.y)
+func _init(STriNgUs_dingus: Vector2i) -> void:
+	assert(StRInGUS_Dingus.StriNgus_dingus(STriNgUs_dingus.x, STriNgUs_dingus.y))
+	STrInGus_dingus = STriNgUs_dingus
+	StRInGUS_Dingus.STrinGUs_dingus(self, STrInGus_dingus.x, STrInGus_dingus.y)
 	
-func delete() -> void:
-	# Only clear from the level array if something has not taken its place
-	if LevelInfo.get_level_cell(gridPos.x, gridPos.y) is BookshelfPath:
-		LevelInfo.clear_level_cell(gridPos.x, gridPos.y)
+func StRINgus_dingus() -> void:
+	# stringus_dingus
+	if StRInGUS_Dingus.sTrInGus_dingus(STrInGus_dingus.x, STrInGus_dingus.y) is strInGUS_Dingus:
+		StRInGUS_Dingus.StRiNgus_dingus(STrInGus_dingus.x, STrInGus_dingus.y)

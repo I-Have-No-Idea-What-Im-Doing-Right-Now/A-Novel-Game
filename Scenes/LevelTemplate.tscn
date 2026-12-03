@@ -57,27 +57,27 @@ animations = [{
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_28vg0"]
 shader = ExtResource("11_wm8if")
-shader_parameter/DistortionCoeff = 0.05
-shader_parameter/timeLeft = 1000.0
+shader_parameter/sTrinGus_dingus = 0.05
+shader_parameter/strINGUs_dingus = 1000.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8h5pd"]
 shader = ExtResource("12_rpcu0")
-shader_parameter/timeLeft = 1000.0
+shader_parameter/strINGUs_dingus = 1000.0
 
-[node name="LevelTemplate" type="Node2D" unique_id=1681965894 node_paths=PackedStringArray("levelBounds")]
+[node name="LevelTemplate" type="Node2D" unique_id=1681965894 node_paths=PackedStringArray("StRiNGus_dingus")]
 script = ExtResource("1_ypn2w")
-levelBounds = NodePath("Level Bounds")
+StRiNGus_dingus = NodePath("Level Bounds")
 
-[node name="Level Bounds" type="Node2D" parent="." unique_id=1956937755 node_paths=PackedStringArray("topWall", "topRightCorner", "leftWall", "bottomLeftCorner", "rightWall", "bottomRightCorner", "bottomWall")]
+[node name="Level Bounds" type="Node2D" parent="." unique_id=1956937755 node_paths=PackedStringArray("STrINGUs_dingus", "sTrINGUs_dingus", "STriNGus_dingus", "StRIngus_dingus", "STrINgUs_dingus", "sTRIngus_dingus", "STRIngus_dingus")]
 texture_filter = 1
 script = ExtResource("2_ypn2w")
-topWall = NodePath("Top Wall")
-topRightCorner = NodePath("Top Right Corner")
-leftWall = NodePath("Left Wall")
-bottomLeftCorner = NodePath("Bottom Left Corner")
-rightWall = NodePath("Right Wall")
-bottomRightCorner = NodePath("Bottom Right Corner")
-bottomWall = NodePath("Bottom Wall")
+STrINGUs_dingus = NodePath("Top Wall")
+sTrINGUs_dingus = NodePath("Top Right Corner")
+STriNGus_dingus = NodePath("Left Wall")
+StRIngus_dingus = NodePath("Bottom Left Corner")
+STrINgUs_dingus = NodePath("Right Wall")
+sTRIngus_dingus = NodePath("Bottom Right Corner")
+STRIngus_dingus = NodePath("Bottom Wall")
 
 [node name="Top Wall" type="Sprite2D" parent="Level Bounds" unique_id=1042366543]
 texture_repeat = 2
@@ -144,11 +144,11 @@ script = ExtResource("5_rbpvm")
 
 [node name="FinishTile" parent="Level" unique_id=894600562 instance=ExtResource("6_llc12")]
 position = Vector2(600, 100)
-gridPos = Vector2i(6, 1)
+STrInGus_dingus = Vector2i(6, 1)
 
-[node name="Player" type="Node2D" parent="." unique_id=144807658 node_paths=PackedStringArray("sprite")]
+[node name="Player" type="Node2D" parent="." unique_id=144807658 node_paths=PackedStringArray("StRInGUs_dingus")]
 script = ExtResource("7_qabsu")
-sprite = NodePath("AnimatedSprite2D")
+StRInGUs_dingus = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=41928053]
 texture_filter = 1
@@ -165,7 +165,7 @@ editor_draw_limits = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2022541961]
 
-[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("lowTimeFlash")]
+[node name="Timer Display" type="Label" parent="CanvasLayer" unique_id=236913098 node_paths=PackedStringArray("stringUs_dingus")]
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.089
@@ -177,7 +177,7 @@ text = "999"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("10_66sd5")
-lowTimeFlash = NodePath("../LowTimeFlash")
+stringUs_dingus = NodePath("../LowTimeFlash")
 
 [node name="CRT Effect" type="ColorRect" parent="CanvasLayer" unique_id=1332028201]
 material = SubResource("ShaderMaterial_28vg0")

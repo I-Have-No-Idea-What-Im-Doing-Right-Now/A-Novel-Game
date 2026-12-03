@@ -5,9 +5,9 @@
 
 [node name="TShelf" type="Node2D" unique_id=1295342012]
 script = ExtResource("1_d0stk")
-offsets = Array[Vector2i]([Vector2i(1, 0), Vector2i(2, 0), Vector2i(1, 1)])
-spriteName = "T-"
-customSpriteOffsets = Array[Vector2]([Vector2(0, 0), Vector2(-1, 0), Vector2(-2, -1), Vector2(0, -2)])
+STrIngUs_dingus = Array[Vector2i]([Vector2i(1, 0), Vector2i(2, 0), Vector2i(1, 1)])
+sTRInGUs_dingus = "T-"
+sTrINgus_dingus = Array[Vector2]([Vector2(0, 0), Vector2(-1, 0), Vector2(-2, -1), Vector2(0, -2)])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=551688726]
 scale = Vector2(6.25, 6.25)

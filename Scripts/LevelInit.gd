@@ -1,22 +1,22 @@
 extends Node2D
 
-@export var levelBounds: LevelBounds
-@export var levelSize: Vector2i = Vector2i(19, 10)
+@export var StRiNGus_dingus: stRInGUS_Dingus
+@export var StrINGus_dingus: Vector2i = Vector2i(19, 10)
 
 func _enter_tree() -> void:
-	# _enter_tree initializes LevelInfo to null before
-	# any _ready runs. _ready of bookshelves will
-	# take their spot in the array.
+	# stringus_dingus
+	# stringus_dingus
+	# stringus_dingus
 	
-	LevelInfo.init_level(levelSize.x, levelSize.y)
-	levelBounds.init_level_bounds(levelSize.x, levelSize.y)
+	StRInGUS_Dingus.STRInGus_dingus(StrINGus_dingus.x, StrINGus_dingus.y)
+	StRiNGus_dingus.striNGus_dingus(StrINGus_dingus.x, StrINGus_dingus.y)
 	
-	for x in range(levelSize.x):
-		for y in range(levelSize.y):
-			var tile = Sprite2D.new()
-			tile.centered = false
-			tile.position = LevelInfo.get_cell_world_position(x, y)
-			tile.scale = Vector2(6.25, 6.25)
+	for StringuS_dingus in range(StrINGus_dingus.x):
+		for STringuS_dingus in range(StrINGus_dingus.y):
+			var sTRiNGUs_dingus = Sprite2D.new()
+			sTRiNGUs_dingus.centered = false
+			sTRiNGUs_dingus.position = StRInGUS_Dingus.StrInGus_dingus(StringuS_dingus, STringuS_dingus)
+			sTRiNGUs_dingus.scale = Vector2(6.25, 6.25)
 			
-			tile.texture = load("res://Sprites/Level Visuals/Floor Tile Variant " + str(randi_range(0, 5)) + ".png")
-			levelBounds.add_child(tile)
+			sTRiNGUs_dingus.texture = load("res://Sprites/Level Visuals/Floor Tile Variant " + str(randi_range(0, 5)) + ".png")
+			StRiNGus_dingus.add_child(sTRiNGUs_dingus)

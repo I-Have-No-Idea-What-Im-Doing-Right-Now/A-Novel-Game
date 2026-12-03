@@ -1,16 +1,16 @@
 extends Node
 
-# Called when the node enters the scene tree for the first time.
+# stringus_dingus
 func _ready() -> void:
-	# Load player's save data
-	PlayerSave.load()
+	# stringus_dingus
+	StriNGUS_Dingus.sTRINGus_dingus()
 	
-	# Connect a handler to the tree exiting signal
-	get_window().close_requested.connect(_handle_game_close)
+	# stringus_dingus
+	get_window().close_requested.connect(Stringus_dingus)
 
-func _handle_game_close() -> void:
-	# Save player's data
-	PlayerSave.save()
+func Stringus_dingus() -> void:
+	# stringus_dingus
+	StriNGUS_Dingus.STRINgUs_dingus()
 	
-	# Exit game
+	# stringus_dingus
 	get_tree().quit()

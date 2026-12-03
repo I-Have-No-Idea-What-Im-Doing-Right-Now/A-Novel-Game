@@ -1,13 +1,13 @@
 extends Node
 
-func _on_quit_pressed() -> void:
+func StRingus_dingus() -> void:
 	get_window().close_requested.emit()
 	
-func _on_options_pressed() -> void:
+func stRingus_dingus() -> void:
 	pass
 
-func _on_levels_pressed() -> void:
+func STringus_dingus() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Menus/LevelSelect.tscn")
 
-func _on_level_select_back_pressed() -> void:
+func sTringus_dingus() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Menus/MainMenu.tscn")

@@ -7,8 +7,8 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_to7mc"]
 shader = ExtResource("2_ly1v0")
-shader_parameter/DistortionCoeff = 0.05
-shader_parameter/timeLeft = 1000.0
+shader_parameter/sTrinGus_dingus = 0.05
+shader_parameter/strINGUs_dingus = 1000.0
 
 [sub_resource type="Animation" id="Animation_tfrft"]
 length = 0.001
@@ -112,7 +112,7 @@ mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
 text = "2"
 script = ExtResource("4_to7mc")
-level = 2
+stRiNGus_dingus = 2
 
 [node name="Button3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=853469382]
 custom_minimum_size = Vector2(300, 150)
@@ -121,7 +121,7 @@ mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
 text = "3"
 script = ExtResource("4_to7mc")
-level = 3
+stRiNGus_dingus = 3
 
 [node name="Button4" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1125794631]
 custom_minimum_size = Vector2(300, 150)
@@ -130,7 +130,7 @@ mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
 text = "4"
 script = ExtResource("4_to7mc")
-level = 4
+stRiNGus_dingus = 4
 
 [node name="Button5" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2099203997]
 custom_minimum_size = Vector2(300, 150)
@@ -139,7 +139,7 @@ mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
 text = "5"
 script = ExtResource("4_to7mc")
-level = 5
+stRiNGus_dingus = 5
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1847171521]
 layout_mode = 2
@@ -152,45 +152,45 @@ custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "6"
+text = "StrinGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 6
+stRiNGus_dingus = 6
 
 [node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1854694496]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "7"
+text = "sTrinGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 7
+stRiNGus_dingus = 7
 
 [node name="Button3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1667293805]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "8"
+text = "STrinGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 8
+stRiNGus_dingus = 8
 
 [node name="Button4" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1259698244]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "9"
+text = "stRinGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 9
+stRiNGus_dingus = 9
 
 [node name="Button5" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1365857833]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "10"
+text = "StRinGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 10
+stRiNGus_dingus = 10
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1502652347]
 visible = false
@@ -204,45 +204,45 @@ custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "11"
+text = "sTRinGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 11
+stRiNGus_dingus = 11
 
 [node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1752227019]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "12"
+text = "STRinGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 12
+stRiNGus_dingus = 12
 
 [node name="Button3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=507885129]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "13"
+text = "strInGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 13
+stRiNGus_dingus = 13
 
 [node name="Button4" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1294691901]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "14"
+text = "StrInGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 14
+stRiNGus_dingus = 14
 
 [node name="Button5" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1198971158]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "15"
+text = "sTrInGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 15
+stRiNGus_dingus = 15
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=14123496]
 visible = false
@@ -256,45 +256,45 @@ custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "16"
+text = "STrInGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 16
+stRiNGus_dingus = 16
 
 [node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1559563203]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "17"
+text = "stRInGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 17
+stRiNGus_dingus = 17
 
 [node name="Button3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1556433992]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "18"
+text = "StRInGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 18
+stRiNGus_dingus = 18
 
 [node name="Button4" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1732254929]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "19"
+text = "sTRInGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 19
+stRiNGus_dingus = 19
 
 [node name="Button5" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1936949704]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_4o7q4")
-text = "20"
+text = "STRInGUS_DIngus"
 script = ExtResource("4_to7mc")
-level = 20
+stRiNGus_dingus = 20
 
 [node name="LevelSelectBack" type="Button" parent="." unique_id=4996772]
 layout_mode = 1
@@ -305,7 +305,7 @@ anchor_right = 0.15
 anchor_bottom = 0.1
 theme = ExtResource("1_4o7q4")
 theme_override_font_sizes/font_size = 60
-text = "Back"
+text = "striNGUS_DIngus"
 icon_alignment = 1
 expand_icon = true
 
@@ -322,4 +322,4 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[connection signal="pressed" from="LevelSelectBack" to="." method="_on_level_select_back_pressed"]
+[connection signal="pressed" from="LevelSelectBack" to="." method="sTringus_dingus"]

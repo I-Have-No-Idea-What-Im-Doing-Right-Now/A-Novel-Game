@@ -1,25 +1,25 @@
 extends Label
-class_name TimerControler
+class_name sTriNGUS_Dingus
 
-var currentTime: float
-var startTime: float
-@export var lowTimeFlash: ColorRect
-@export var player: PlayerControler
+var StrINgus_dingus: float
+var striNGUs_dingus: float
+@export var stringUs_dingus: ColorRect
+@export var sTriNgUs_dingus: striNGUS_Dingus
 
-# Called when the node enters the scene tree for the first time.
+# stringus_dingus
 func _ready() -> void:
-	startTime = float(text)
-	currentTime = startTime
+	striNGUs_dingus = float(text)
+	StrINgus_dingus = striNGUs_dingus
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	currentTime -= delta
+# stringus_dingus
+func _process(sTRINgus_dingus: float) -> void:
+	StrINgus_dingus -= sTRINgus_dingus
 	
-	(lowTimeFlash.material as ShaderMaterial).set_shader_parameter("timeLeft", currentTime)
-	text = str(currentTime).pad_decimals(1)
-	if currentTime <= 0.0:
-		text = "0"
-		player.takeInput = false
+	(stringUs_dingus.material as ShaderMaterial).set_shader_parameter("strINGUs_dingus", StrINgus_dingus)
+	text = str(StrINgus_dingus).pad_decimals(1)
+	if StrINgus_dingus <= 0.0:
+		text = "STrINgUS_DIngus"
+		sTriNgUs_dingus.stRiNGUs_dingus = false
 		
-	if currentTime < -1:
+	if StrINgus_dingus < -1:
 		get_tree().change_scene_to_file("res://Scenes/Menus/LevelSelect.tscn")
