@@ -1,8 +1,11 @@
 @tool
+@abstract
 extends Node2D
 class_name BookshelfTile
 
 const ANIMLENGTH: float = 0.1
+
+@abstract func shift(direction: Vector2)
 
 @export var gridPos = Vector2i(0, 0):
 	set(value):

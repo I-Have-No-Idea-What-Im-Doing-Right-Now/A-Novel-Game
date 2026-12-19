@@ -17,6 +17,7 @@ class_name LinkedShelf
 	shelfRotation = normalizedAngle
 	var ammountRotated: int = posmod(shelfRotation - oldAngle, 360) # Calculate the effective ammount rotated in case modulo messes things up
 	
+	@warning_ignore("integer_division")
 	for n in range(ammountRotated / 90):
 		for i in range(offsets.size()):
 			offsets[i] = Vector2i(-offsets[i].y, offsets[i].x)
