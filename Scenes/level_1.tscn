@@ -153,6 +153,8 @@ script = ExtResource("6_pjppf")
 [node name="IShelf" parent="Level" unique_id=1949434862 instance=ExtResource("6_6ioyp")]
 position = Vector2(900, 300)
 gridPos = Vector2i(9, 3)
+maxShifts = null
+enabled = null
 
 [node name="Wall3" parent="Level" unique_id=1767437321 instance=ExtResource("8_6ioyp")]
 position = Vector2(800, 800)

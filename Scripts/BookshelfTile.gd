@@ -16,6 +16,19 @@ var animTargetPos: Vector2 = Vector2(0, 0)
 var animStartPos: Vector2 = Vector2(0, 0)
 var _animProgress: float = -1
 var paths: Array[BookshelfPath] = []
+var timesShifted: int = 0
+@export var maxShifts: int = -1
+@export var enabled: bool = true
+
+func trigger_shift(direction: Vector2) -> void:
+	if not enabled: return
+	var normalizedDirection: Vector2i = direction.normalized()
+	assert(normalizedDirection in [Vector2i(1,0), Vector2i(0,1), Vector2i(-1,0), Vector2i(0, -1)], "Invalid direction passed to trigger_shift")
+	timesShifted += 1
+	if timesShifted >= maxShifts and maxShifts > 0:
+		enabled = false
+		return
+	shift(normalizedDirection)
 
 func clearpaths() -> void:
 	if paths.is_empty(): return
