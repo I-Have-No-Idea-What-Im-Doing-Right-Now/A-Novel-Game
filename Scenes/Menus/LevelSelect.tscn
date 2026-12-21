@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bmlnkncq2lor0" path="res://Scripts/UiActions.gd" id="1_tf1g1"]
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="2_ly1v0"]
 [ext_resource type="Script" uid="uid://bms83jivhe7y" path="res://Scripts/LevelSelectButton.gd" id="4_to7mc"]
+[ext_resource type="Script" uid="uid://2evppii5vcrf" path="res://Scripts/SceneSwitcherButton.gd" id="5_of8gw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_to7mc"]
 shader = ExtResource("2_ly1v0")
@@ -308,6 +309,8 @@ theme_override_font_sizes/font_size = 60
 text = "Back"
 icon_alignment = 1
 expand_icon = true
+script = ExtResource("5_of8gw")
+scene = "uid://bsf0s2fljuh4u"
 
 [node name="FadeInAnim" type="AnimationPlayer" parent="." unique_id=407262588]
 libraries/ = SubResource("AnimationLibrary_to7mc")
@@ -321,5 +324,3 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
-
-[connection signal="pressed" from="LevelSelectBack" to="." method="_on_level_select_back_pressed"]

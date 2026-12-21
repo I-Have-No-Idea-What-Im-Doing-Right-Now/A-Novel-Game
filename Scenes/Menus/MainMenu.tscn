@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://c7i1g4wtvjuii" path="res://Shaders/CRTEffects.gdshader" id="2_tfrft"]
 [ext_resource type="FontFile" uid="uid://pdyktheqod6h" path="res://UI/Fonts/Redaction35/Redaction35-Regular.ttf" id="3_mc63j"]
 [ext_resource type="Theme" uid="uid://bhqcg2f5qfviu" path="res://UI/Themes/ButtonTheme.tres" id="4_q15nq"]
+[ext_resource type="Script" uid="uid://2evppii5vcrf" path="res://Scripts/SceneSwitcherButton.gd" id="4_uv623"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iwfq2"]
 shader = ExtResource("2_tfrft")
@@ -91,6 +92,8 @@ layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_q15nq")
 text = "Levels"
+script = ExtResource("4_uv623")
+scene = "uid://br5o5a10blrt"
 
 [node name="Options" type="Button" parent="VBoxContainer" unique_id=1860516525]
 custom_minimum_size = Vector2(0, 150)
@@ -100,6 +103,7 @@ size_flags_vertical = 4
 theme = ExtResource("4_q15nq")
 disabled = true
 text = "Options"
+script = ExtResource("4_uv623")
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=445001949]
 custom_minimum_size = Vector2(0, 150)
@@ -138,6 +142,4 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[connection signal="pressed" from="VBoxContainer/Levels" to="." method="_on_levels_pressed"]
-[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
